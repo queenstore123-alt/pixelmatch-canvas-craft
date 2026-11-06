@@ -1,0 +1,214 @@
+import { Heart, MessageCircle, ShieldCheck, ShoppingBag, Star } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { BackendNotice } from "@/components/common/BackendNotice";
+import { EmptyState } from "@/components/common/EmptyState";
+import { Button } from "@/components/ui/button";
+import { brandName } from "@/config/catalog";
+import { storeInfo, whatsappLink } from "@/config/store";
+import { useShopState } from "@/hooks/use-cart";
+import { useFormatters } from "@/hooks/use-price";
+import { useI18n } from "@/i18n";
+import { cn } from "@/lib/utils";
+import type { ColorKey, Product, Review } from "@/types/product";
+
+import { ColorSwatch } from "./ColorSwatch";
+import { PriceTag } from "./PriceTag";
+import { ProductGallery } from "./ProductGallery";
+import { QuantitySelector } from "./QuantitySelector";
+
+export function ProductDetails({ product, reviews }: { product: Product; reviews: Review[] }) {
+  const { t } = useI18n();
+  const { storage: fmtStorage } = useFormatters();
+  const { addToCart, toggleWishlist, isInWishlist } = useShopState();
+  const [storage, setStorage] = useState<number | null>(product.storageOptions[0] ?? null);
+  const [color, setColor] = useState<ColorKey | null>(product.colorOptions[0] ?? null);
+  const [quantity, setQuantity] = useState(1);
+
+  const inStock = product.stock > 0;
+  const saved = isInWishlist(product.id);
+  const wa = whatsappLink(storeInfo.whatsappNumber, t.product.whatsappMessage(product.name));
+
+  const onAdd = () => {
+    addToCart({
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      image: product.images[0]?.url ?? null,
+      unitPrice: product.price,
+      quantity,
+      storageGb: storage,
+      color,
+      maxQuantity: product.stock,
+    });
+    toast.success(t.product.addedToCart);
+  };
+
+  const onWishlist = () => {
+    const added = toggleWishlist({
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      image: product.images[0]?.url ?? null,
+      price: product.price,
+    });
+    toast(added ? t.product.addedToWishlist : t.product.removedFromWishlist);
+  };
+
+  return (
+    <div className="container-page py-10 md:py-16">
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <ProductGallery images={product.images} name={product.name} />
+
+        <div className="animate-fade-up space-y-7">
+          <div className="space-y-3">
+            <p className="eyebrow">{brandName(product.brandSlug)}</p>
+            <h1 className="text-4xl leading-tight md:text-5xl">{product.name}</h1>
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="rounded-full bg-secondary px-3 py-1 font-semibold">
+                {t.product.conditions[product.condition]}
+              </span>
+              <span className={cn("flex items-center gap-1.5 font-medium", inStock ? "text-success" : "text-destructive")}>
+                <span className={cn("h-2 w-2 rounded-full", inStock ? "bg-success" : "bg-destructive")} />
+                {!inStock ? t.product.outOfStock : product.stock <= 3 ? t.product.lowStock(product.stock) : t.product.inStock}
+              </span>
+            </div>
+          </div>
+
+          <PriceTag price={product.price} oldPrice={product.oldPrice} size="lg" />
+
+          {product.storageOptions.length > 0 && (
+            <fieldset>
+              <legend className="mb-3 text-sm font-semibold">{t.product.storage}</legend>
+              <div className="flex flex-wrap gap-2">
+                {product.storageOptions.map((gb) => (
+                  <button
+                    key={gb}
+                    type="button"
+                    onClick={() => setStorage(gb)}
+                    aria-pressed={storage === gb}
+                    className={cn(
+                      "rounded-full border px-4 py-2 text-sm font-medium transition",
+                      storage === gb ? "border-foreground bg-primary text-primary-foreground" : "border-foreground/15 hover:border-foreground",
+                    )}
+                  >
+                    {fmtStorage(gb)}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          {product.colorOptions.length > 0 && (
+            <fieldset>
+              <legend className="mb-3 text-sm font-semibold">
+                {t.product.color}
+                {color && <span className="ms-2 font-normal text-muted-foreground">{t.colors[color]}</span>}
+              </legend>
+              <div className="flex flex-wrap gap-2.5">
+                {product.colorOptions.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setColor(c)}
+                    aria-pressed={color === c}
+                    aria-label={t.colors[c]}
+                    className={cn(
+                      "rounded-full p-1 ring-2 transition",
+                      color === c ? "ring-accent" : "ring-transparent hover:ring-foreground/20",
+                    )}
+                  >
+                    <ColorSwatch color={c} className="h-7 w-7" />
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <QuantitySelector value={quantity} max={Math.max(1, product.stock)} onChange={setQuantity} label={t.product.quantity} />
+              <Button size="lg" className="flex-1" onClick={onAdd} disabled={!inStock}>
+                <ShoppingBag /> {t.product.addToCart}
+              </Button>
+              <Button size="icon" variant="outline" className="h-12 w-12" onClick={onWishlist} aria-pressed={saved} aria-label={saved ? t.product.inWishlist : t.product.addToWishlist}>
+                <Heart className={cn(saved && "fill-accent text-accent")} />
+              </Button>
+            </div>
+            {wa ? (
+              <Button size="lg" variant="outline" className="w-full" asChild>
+                <a href={wa} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle /> {t.product.whatsappInquiry}
+                </a>
+              </Button>
+            ) : (
+              <Button size="lg" variant="outline" className="w-full" disabled title={t.backend.whatsapp}>
+                <MessageCircle /> {t.product.whatsappInquiry}
+              </Button>
+            )}
+            <BackendNotice message={t.backend.orders} />
+          </div>
+
+          {product.description && (
+            <div className="border-t pt-6">
+              <h2 className="mb-3 font-sans text-sm font-bold uppercase tracking-[0.15em]">{t.product.description}</h2>
+              <p className="leading-relaxed text-muted-foreground">{product.description}</p>
+            </div>
+          )}
+
+          <div className="border-t pt-6">
+            <h2 className="mb-4 font-sans text-sm font-bold uppercase tracking-[0.15em]">{t.product.specs}</h2>
+            <dl className="divide-y rounded-2xl border bg-card">
+              <SpecRow label={t.product.brand} value={brandName(product.brandSlug)} />
+              <SpecRow label={t.product.condition} value={t.product.conditions[product.condition]} />
+              {product.specs.map((s) => (
+                <SpecRow key={s.label} label={s.label} value={s.value} />
+              ))}
+            </dl>
+            {product.specs.length === 0 && <p className="mt-3 text-sm text-muted-foreground">{t.product.noSpecs}</p>}
+          </div>
+        </div>
+      </div>
+
+      <ProductReviews reviews={reviews} />
+    </div>
+  );
+}
+
+function SpecRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex justify-between gap-4 px-4 py-3 text-sm">
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="text-end font-medium">{value}</dd>
+    </div>
+  );
+}
+
+export function ProductReviews({ reviews }: { reviews: Review[] }) {
+  const { t } = useI18n();
+  return (
+    <section className="mt-20" aria-labelledby="reviews-title">
+      <h2 id="reviews-title" className="mb-8 text-3xl md:text-4xl">
+        {t.product.reviews}
+      </h2>
+      {reviews.length === 0 ? (
+        <EmptyState icon={ShieldCheck} title={t.product.noReviewsTitle} text={t.product.noReviewsText} compact />
+      ) : (
+        <ul className="grid gap-4 md:grid-cols-2">
+          {reviews.map((r) => (
+            <li key={r.id} className="rounded-3xl border bg-card p-6">
+              <div className="mb-2 flex gap-0.5" aria-label={`${r.rating}/5`}>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className={cn("h-4 w-4", i < r.rating ? "fill-accent text-accent" : "text-foreground/20")} />
+                ))}
+              </div>
+              <p className="leading-relaxed">{r.comment}</p>
+              <p className="mt-3 text-sm font-semibold">{r.authorName}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
