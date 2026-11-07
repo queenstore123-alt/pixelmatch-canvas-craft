@@ -32,7 +32,7 @@ export function WhyChooseUs() {
           <SectionHeading eyebrow={w.eyebrow} title={w.title} />
           <ul className="grid gap-6 sm:grid-cols-2">
             {w.items.map((item, i) => {
-              const Icon = whyIcons[i % whyIcons.length];
+              const Icon = whyIcons[i % whyIcons.length] ?? BadgeCheck;
               return (
                 <li key={item.title} className="space-y-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft text-accent">
@@ -59,7 +59,7 @@ export function DeliveryInfo() {
         <SectionHeading eyebrow={d.eyebrow} title={d.title} align="center" />
         <ol className="grid gap-4 md:grid-cols-3">
           {d.steps.map((s, i) => {
-            const Icon = stepIcons[i % stepIcons.length];
+            const Icon = stepIcons[i % stepIcons.length] ?? Package;
             return (
               <li key={s.title} className="relative rounded-3xl border bg-card p-7">
                 <span className="absolute end-6 top-6 font-display text-5xl text-foreground/10">0{i + 1}</span>

@@ -19,7 +19,7 @@ export function ProductGhostRow({ count = 4 }: { count?: number }) {
     <div aria-hidden="true" className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className={cn("space-y-3", i >= 2 && "hidden md:block")}>
-          <div className="aspect-[4/5] rounded-3xl border border-dashed border-foreground/10 bg-card/40" />
+          <div className="aspect-[4/3] rounded-3xl border border-dashed border-foreground/10 bg-card/40" />
           <div className="h-2.5 w-1/3 rounded-full bg-foreground/5" />
           <div className="h-3 w-2/3 rounded-full bg-foreground/5" />
         </div>

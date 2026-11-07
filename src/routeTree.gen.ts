@@ -10,14 +10,31 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as BoutiqueRouteImport } from './routes/boutique'
 import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as CommandeRouteImport } from './routes/commande'
+import { Route as CompteRouteImport } from './routes/compte'
+import { Route as ConditionsRouteImport } from './routes/conditions'
+import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
+import { Route as ConnexionRouteImport } from './routes/connexion'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FavorisRouteImport } from './routes/favoris'
+import { Route as InscriptionRouteImport } from './routes/inscription'
+import { Route as LivraisonRouteImport } from './routes/livraison'
 import { Route as MarquesRouteImport } from './routes/marques'
+import { Route as MotDePasseOublieRouteImport } from './routes/mot-de-passe-oublie'
+import { Route as PanierRouteImport } from './routes/panier'
 import { Route as ProduitSlugRouteImport } from './routes/produit.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AProposRoute = AProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BoutiqueRoute = BoutiqueRouteImport.update({
@@ -30,9 +47,64 @@ const CategoriesRoute = CategoriesRouteImport.update({
   path: '/categories',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommandeRoute = CommandeRouteImport.update({
+  id: '/commande',
+  path: '/commande',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompteRoute = CompteRouteImport.update({
+  id: '/compte',
+  path: '/compte',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConditionsRoute = ConditionsRouteImport.update({
+  id: '/conditions',
+  path: '/conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
+  id: '/confidentialite',
+  path: '/confidentialite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnexionRoute = ConnexionRouteImport.update({
+  id: '/connexion',
+  path: '/connexion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavorisRoute = FavorisRouteImport.update({
+  id: '/favoris',
+  path: '/favoris',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InscriptionRoute = InscriptionRouteImport.update({
+  id: '/inscription',
+  path: '/inscription',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LivraisonRoute = LivraisonRouteImport.update({
+  id: '/livraison',
+  path: '/livraison',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarquesRoute = MarquesRouteImport.update({
   id: '/marques',
   path: '/marques',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MotDePasseOublieRoute = MotDePasseOublieRouteImport.update({
+  id: '/mot-de-passe-oublie',
+  path: '/mot-de-passe-oublie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanierRoute = PanierRouteImport.update({
+  id: '/panier',
+  path: '/panier',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProduitSlugRoute = ProduitSlugRouteImport.update({
@@ -43,45 +115,139 @@ const ProduitSlugRoute = ProduitSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
   '/boutique': typeof BoutiqueRoute
   '/categories': typeof CategoriesRoute
+  '/commande': typeof CommandeRoute
+  '/compte': typeof CompteRoute
+  '/conditions': typeof ConditionsRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/connexion': typeof ConnexionRoute
+  '/contact': typeof ContactRoute
+  '/favoris': typeof FavorisRoute
+  '/inscription': typeof InscriptionRoute
+  '/livraison': typeof LivraisonRoute
   '/marques': typeof MarquesRoute
+  '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/panier': typeof PanierRoute
   '/produit/$slug': typeof ProduitSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
   '/boutique': typeof BoutiqueRoute
   '/categories': typeof CategoriesRoute
+  '/commande': typeof CommandeRoute
+  '/compte': typeof CompteRoute
+  '/conditions': typeof ConditionsRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/connexion': typeof ConnexionRoute
+  '/contact': typeof ContactRoute
+  '/favoris': typeof FavorisRoute
+  '/inscription': typeof InscriptionRoute
+  '/livraison': typeof LivraisonRoute
   '/marques': typeof MarquesRoute
+  '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/panier': typeof PanierRoute
   '/produit/$slug': typeof ProduitSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
   '/boutique': typeof BoutiqueRoute
   '/categories': typeof CategoriesRoute
+  '/commande': typeof CommandeRoute
+  '/compte': typeof CompteRoute
+  '/conditions': typeof ConditionsRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/connexion': typeof ConnexionRoute
+  '/contact': typeof ContactRoute
+  '/favoris': typeof FavorisRoute
+  '/inscription': typeof InscriptionRoute
+  '/livraison': typeof LivraisonRoute
   '/marques': typeof MarquesRoute
+  '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/panier': typeof PanierRoute
   '/produit/$slug': typeof ProduitSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/boutique' | '/categories' | '/marques' | '/produit/$slug'
+  fullPaths:
+    | '/'
+    | '/a-propos'
+    | '/boutique'
+    | '/categories'
+    | '/commande'
+    | '/compte'
+    | '/conditions'
+    | '/confidentialite'
+    | '/connexion'
+    | '/contact'
+    | '/favoris'
+    | '/inscription'
+    | '/livraison'
+    | '/marques'
+    | '/mot-de-passe-oublie'
+    | '/panier'
+    | '/produit/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/boutique' | '/categories' | '/marques' | '/produit/$slug'
+  to:
+    | '/'
+    | '/a-propos'
+    | '/boutique'
+    | '/categories'
+    | '/commande'
+    | '/compte'
+    | '/conditions'
+    | '/confidentialite'
+    | '/connexion'
+    | '/contact'
+    | '/favoris'
+    | '/inscription'
+    | '/livraison'
+    | '/marques'
+    | '/mot-de-passe-oublie'
+    | '/panier'
+    | '/produit/$slug'
   id:
     | '__root__'
     | '/'
+    | '/a-propos'
     | '/boutique'
     | '/categories'
+    | '/commande'
+    | '/compte'
+    | '/conditions'
+    | '/confidentialite'
+    | '/connexion'
+    | '/contact'
+    | '/favoris'
+    | '/inscription'
+    | '/livraison'
     | '/marques'
+    | '/mot-de-passe-oublie'
+    | '/panier'
     | '/produit/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AProposRoute: typeof AProposRoute
   BoutiqueRoute: typeof BoutiqueRoute
   CategoriesRoute: typeof CategoriesRoute
+  CommandeRoute: typeof CommandeRoute
+  CompteRoute: typeof CompteRoute
+  ConditionsRoute: typeof ConditionsRoute
+  ConfidentialiteRoute: typeof ConfidentialiteRoute
+  ConnexionRoute: typeof ConnexionRoute
+  ContactRoute: typeof ContactRoute
+  FavorisRoute: typeof FavorisRoute
+  InscriptionRoute: typeof InscriptionRoute
+  LivraisonRoute: typeof LivraisonRoute
   MarquesRoute: typeof MarquesRoute
+  MotDePasseOublieRoute: typeof MotDePasseOublieRoute
+  PanierRoute: typeof PanierRoute
   ProduitSlugRoute: typeof ProduitSlugRoute
 }
 
@@ -92,6 +258,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/a-propos': {
+      id: '/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof AProposRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/boutique': {
@@ -108,11 +281,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/commande': {
+      id: '/commande'
+      path: '/commande'
+      fullPath: '/commande'
+      preLoaderRoute: typeof CommandeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compte': {
+      id: '/compte'
+      path: '/compte'
+      fullPath: '/compte'
+      preLoaderRoute: typeof CompteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conditions': {
+      id: '/conditions'
+      path: '/conditions'
+      fullPath: '/conditions'
+      preLoaderRoute: typeof ConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confidentialite': {
+      id: '/confidentialite'
+      path: '/confidentialite'
+      fullPath: '/confidentialite'
+      preLoaderRoute: typeof ConfidentialiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connexion': {
+      id: '/connexion'
+      path: '/connexion'
+      fullPath: '/connexion'
+      preLoaderRoute: typeof ConnexionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favoris': {
+      id: '/favoris'
+      path: '/favoris'
+      fullPath: '/favoris'
+      preLoaderRoute: typeof FavorisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inscription': {
+      id: '/inscription'
+      path: '/inscription'
+      fullPath: '/inscription'
+      preLoaderRoute: typeof InscriptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/livraison': {
+      id: '/livraison'
+      path: '/livraison'
+      fullPath: '/livraison'
+      preLoaderRoute: typeof LivraisonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/marques': {
       id: '/marques'
       path: '/marques'
       fullPath: '/marques'
       preLoaderRoute: typeof MarquesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mot-de-passe-oublie': {
+      id: '/mot-de-passe-oublie'
+      path: '/mot-de-passe-oublie'
+      fullPath: '/mot-de-passe-oublie'
+      preLoaderRoute: typeof MotDePasseOublieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panier': {
+      id: '/panier'
+      path: '/panier'
+      fullPath: '/panier'
+      preLoaderRoute: typeof PanierRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/produit/$slug': {
@@ -127,9 +377,21 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AProposRoute: AProposRoute,
   BoutiqueRoute: BoutiqueRoute,
   CategoriesRoute: CategoriesRoute,
+  CommandeRoute: CommandeRoute,
+  CompteRoute: CompteRoute,
+  ConditionsRoute: ConditionsRoute,
+  ConfidentialiteRoute: ConfidentialiteRoute,
+  ConnexionRoute: ConnexionRoute,
+  ContactRoute: ContactRoute,
+  FavorisRoute: FavorisRoute,
+  InscriptionRoute: InscriptionRoute,
+  LivraisonRoute: LivraisonRoute,
   MarquesRoute: MarquesRoute,
+  MotDePasseOublieRoute: MotDePasseOublieRoute,
+  PanierRoute: PanierRoute,
   ProduitSlugRoute: ProduitSlugRoute,
 }
 export const routeTree = rootRouteImport

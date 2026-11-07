@@ -23,7 +23,7 @@ export function Logo({ className, inverse = false }: { className?: string; inver
       <span className="flex flex-col leading-none" dir="ltr">
         <span
           className={cn(
-            "font-[Instrument_Serif,serif] text-[1.45rem] tracking-[0.08em]",
+            "font-logo text-[1.45rem] tracking-[0.08em]",
             inverse ? "text-ink-foreground" : "text-foreground",
           )}
         >

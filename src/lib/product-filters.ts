@@ -5,14 +5,14 @@ export type SortKey = "newest" | "price-asc" | "price-desc" | "popular";
 const SORT_KEYS: SortKey[] = ["newest", "price-asc", "price-desc", "popular"];
 
 export interface ShopSearch {
-  q?: string;
-  brand?: string;
-  category?: CategorySlug;
-  storage?: number;
-  color?: ColorKey;
-  min?: number;
-  max?: number;
-  sort?: SortKey;
+  q?: string | undefined;
+  brand?: string | undefined;
+  category?: CategorySlug | undefined;
+  storage?: number | undefined;
+  color?: ColorKey | undefined;
+  min?: number | undefined;
+  max?: number | undefined;
+  sort?: SortKey | undefined;
 }
 
 function toNumber(value: unknown): number | undefined {
@@ -26,21 +26,21 @@ function toString(value: unknown): string | undefined {
 
 /** Validates untrusted URL search params into a clean ShopSearch object. */
 export function parseShopSearch(raw: Record<string, unknown>): ShopSearch {
-  const category = toString(raw.category);
-  const color = toString(raw.color);
-  const sort = toString(raw.sort);
+  const category = toString(raw["category"]);
+  const color = toString(raw["color"]);
+  const sort = toString(raw["sort"]);
   const out: ShopSearch = {};
-  const q = toString(raw.q);
+  const q = toString(raw["q"]);
   if (q) out.q = q;
-  const brand = toString(raw.brand);
+  const brand = toString(raw["brand"]);
   if (brand) out.brand = brand;
   if (category && (categorySlugs as string[]).includes(category)) out.category = category as CategorySlug;
-  const storage = toNumber(raw.storage);
+  const storage = toNumber(raw["storage"]);
   if (storage) out.storage = storage;
   if (color && (colorKeys as string[]).includes(color)) out.color = color as ColorKey;
-  const min = toNumber(raw.min);
+  const min = toNumber(raw["min"]);
   if (min !== undefined) out.min = min;
-  const max = toNumber(raw.max);
+  const max = toNumber(raw["max"]);
   if (max !== undefined) out.max = max;
   if (sort && (SORT_KEYS as string[]).includes(sort)) out.sort = sort as SortKey;
   return out;
