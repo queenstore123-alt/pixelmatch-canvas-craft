@@ -2,32 +2,33 @@ import { queryOptions } from "@tanstack/react-query";
 
 import type { Product, Review } from "@/types/product";
 
+import { fetchApprovedReviews, fetchPublishedProduct, fetchPublishedProducts, fetchStoreSettings } from "./catalog.functions";
+
 /**
- * Product data service.
- *
- * No backend is connected yet, so every function returns an honest empty
- * result — the store has no published inventory. When Lovable Cloud is
- * enabled, replace these bodies with real database queries; every page and
- * component already consumes these functions and handles empty states.
+ * Product data service. Reads published products from the database; the
+ * store shows honest empty states while nothing is published.
  */
 
-export async function listProducts(): Promise<Product[]> {
-  return [];
+export function listProducts(): Promise<Product[]> {
+  return fetchPublishedProducts();
 }
 
-export async function getProductBySlug(_slug: string): Promise<Product | null> {
-  return null;
+export function getProductBySlug(slug: string): Promise<Product | null> {
+  return fetchPublishedProduct({ data: { slug } });
 }
 
-export async function listProductReviews(_productId: string): Promise<Review[]> {
-  return [];
+export function listProductReviews(productId: string): Promise<Review[]> {
+  return fetchApprovedReviews({ data: { productId } });
 }
 
 export const productsQuery = () =>
-  queryOptions({ queryKey: ["products"], queryFn: listProducts });
+  queryOptions({ queryKey: ["products"], queryFn: listProducts, staleTime: 60_000 });
 
 export const productQuery = (slug: string) =>
-  queryOptions({ queryKey: ["product", slug], queryFn: () => getProductBySlug(slug) });
+  queryOptions({ queryKey: ["product", slug], queryFn: () => getProductBySlug(slug), staleTime: 60_000 });
 
 export const productReviewsQuery = (productId: string) =>
   queryOptions({ queryKey: ["product-reviews", productId], queryFn: () => listProductReviews(productId) });
+
+export const storeSettingsQuery = () =>
+  queryOptions({ queryKey: ["store-settings"], queryFn: () => fetchStoreSettings(), staleTime: 5 * 60_000 });

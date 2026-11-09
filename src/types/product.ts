@@ -47,7 +47,10 @@ export interface Product {
   colorOptions: ColorKey[];
   images: ProductImage[];
   specs: ProductSpec[];
+  /** French description (default language). */
   description: string;
+  /** Arabic description, when provided. */
+  descriptionAr: string | null;
   stock: number;
   flags: ProductFlags;
   /** ISO date string. */

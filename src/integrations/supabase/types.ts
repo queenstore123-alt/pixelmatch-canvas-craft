@@ -19,6 +19,7 @@ export type Database = {
           created_at: string
           id: string
           is_active: boolean
+          logo_path: string | null
           logo_url: string | null
           name: string
           slug: string
@@ -29,6 +30,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_active?: boolean
+          logo_path?: string | null
           logo_url?: string | null
           name: string
           slug: string
@@ -39,6 +41,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_active?: boolean
+          logo_path?: string | null
           logo_url?: string | null
           name?: string
           slug?: string
@@ -53,6 +56,7 @@ export type Database = {
           description_ar: string | null
           description_fr: string | null
           id: string
+          image_path: string | null
           image_url: string | null
           is_active: boolean
           name_ar: string
@@ -66,6 +70,7 @@ export type Database = {
           description_ar?: string | null
           description_fr?: string | null
           id?: string
+          image_path?: string | null
           image_url?: string | null
           is_active?: boolean
           name_ar: string
@@ -79,6 +84,7 @@ export type Database = {
           description_ar?: string | null
           description_fr?: string | null
           id?: string
+          image_path?: string | null
           image_url?: string | null
           is_active?: boolean
           name_ar?: string
@@ -226,6 +232,7 @@ export type Database = {
           config: Json
           created_at: string
           id: string
+          image_path: string | null
           image_url: string | null
           is_active: boolean
           link_url: string | null
@@ -241,6 +248,7 @@ export type Database = {
           config?: Json
           created_at?: string
           id?: string
+          image_path?: string | null
           image_url?: string | null
           is_active?: boolean
           link_url?: string | null
@@ -256,6 +264,7 @@ export type Database = {
           config?: Json
           created_at?: string
           id?: string
+          image_path?: string | null
           image_url?: string | null
           is_active?: boolean
           link_url?: string | null
@@ -528,7 +537,7 @@ export type Database = {
           sort_order?: number
           storage_path?: string | null
           updated_at?: string
-          url: string
+          url?: string
           variant_id?: string | null
         }
         Update: {
@@ -774,6 +783,7 @@ export type Database = {
           facebook_url: string | null
           id: string
           instagram_url: string | null
+          logo_path: string | null
           logo_url: string | null
           opening_hours_ar: string | null
           opening_hours_fr: string | null
@@ -792,6 +802,7 @@ export type Database = {
           facebook_url?: string | null
           id?: string
           instagram_url?: string | null
+          logo_path?: string | null
           logo_url?: string | null
           opening_hours_ar?: string | null
           opening_hours_fr?: string | null
@@ -810,6 +821,7 @@ export type Database = {
           facebook_url?: string | null
           id?: string
           instagram_url?: string | null
+          logo_path?: string | null
           logo_url?: string | null
           opening_hours_ar?: string | null
           opening_hours_fr?: string | null
@@ -892,6 +904,8 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: never; Returns: boolean }
+      is_allowed_image: { Args: { _name: string }; Returns: boolean }
+      is_published_product_image: { Args: { _path: string }; Returns: boolean }
       promote_to_admin: { Args: { _email: string }; Returns: string }
       revoke_admin: { Args: { _email: string }; Returns: string }
       submit_contact_message: {

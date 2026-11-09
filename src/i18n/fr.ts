@@ -103,6 +103,14 @@ export interface Dictionary {
     notFoundTitle: string;
     notFoundText: string;
     view: string;
+    writeReview: string;
+    reviewEligibility: string;
+    reviewSignIn: string;
+    ratingLabel: string;
+    commentLabel: string;
+    submitReview: string;
+    reviewSubmitted: string;
+    reviewError: string;
   };
   shop: {
     eyebrow: string;
@@ -177,9 +185,45 @@ export interface Dictionary {
     confirmPassword: string;
     fullName: string;
     phone: string;
+    optional: string;
+    passwordHint: string;
+    or: string;
+    google: string;
+    wait: string;
     login: { title: string; subtitle: string; submit: string; noAccount: string; register: string; forgot: string };
-    register: { title: string; subtitle: string; submit: string; hasAccount: string; login: string };
-    forgot: { title: string; subtitle: string; submit: string; back: string };
+    register: {
+      title: string;
+      subtitle: string;
+      submit: string;
+      hasAccount: string;
+      login: string;
+      checkEmailTitle: string;
+      checkEmailText: (email: string) => string;
+    };
+    forgot: { title: string; subtitle: string; submit: string; back: string; sentTitle: string; sentText: string };
+    reset: {
+      title: string;
+      subtitle: string;
+      submit: string;
+      success: string;
+      checking: string;
+      invalidTitle: string;
+      invalidText: string;
+      requestNew: string;
+    };
+    errors: {
+      required: string;
+      invalidEmail: string;
+      nameTooShort: string;
+      passwordTooShort: string;
+      passwordMismatch: string;
+      invalidCredentials: string;
+      emailNotConfirmed: string;
+      emailTaken: string;
+      weakPassword: string;
+      rateLimited: string;
+      generic: string;
+    };
   };
   account: {
     title: string;
@@ -188,6 +232,36 @@ export interface Dictionary {
     signedOutText: string;
     login: string;
     sections: { title: string; text: string }[];
+    hello: (name: string) => string;
+    loading: string;
+    loadError: string;
+    profileTitle: string;
+    profileSaved: string;
+    save: string;
+    ordersTitle: string;
+    ordersEmptyTitle: string;
+    ordersEmptyText: string;
+    orderNumber: string;
+    orderDate: string;
+    orderTotal: string;
+    orderStatus: Record<"pending" | "confirmed" | "processing" | "shipped" | "delivered" | "cancelled" | "refunded", string>;
+    passwordTitle: string;
+    currentPassword: string;
+    newPassword: string;
+    passwordUpdated: string;
+    wrongCurrentPassword: string;
+    signOut: string;
+    adminLink: string;
+  };
+  admin: {
+    title: string;
+    subtitle: string;
+    note: string;
+    stats: { products: string; orders: string; customers: string; messages: string };
+    recentMessages: string;
+    noMessages: string;
+    notifications: string;
+    noNotifications: string;
   };
   contact: {
     eyebrow: string;
@@ -202,6 +276,11 @@ export interface Dictionary {
     name: string;
     message: string;
     submit: string;
+    sending: string;
+    sentTitle: string;
+    sentText: string;
+    sendAnother: string;
+    errors: { rateLimited: string; invalid: string; generic: string };
   };
   about: {
     eyebrow: string;
@@ -376,6 +455,14 @@ export const fr: Dictionary = {
     notFoundTitle: "Produit introuvable",
     notFoundText: "Ce produit n'existe pas ou n'est plus disponible. Découvrez le reste de notre boutique.",
     view: "Voir le produit",
+    writeReview: "Donner votre avis",
+    reviewEligibility: "Seuls les clients ayant reçu ce produit peuvent laisser un avis.",
+    reviewSignIn: "Connectez-vous pour donner votre avis sur un produit reçu.",
+    ratingLabel: "Votre note",
+    commentLabel: "Votre commentaire",
+    submitReview: "Publier mon avis",
+    reviewSubmitted: "Merci ! Votre avis sera visible après validation.",
+    reviewError: "Votre avis n'a pas pu être envoyé. Réessayez plus tard.",
   },
   shop: {
     eyebrow: "Boutique",
@@ -483,6 +570,11 @@ export const fr: Dictionary = {
     confirmPassword: "Confirmer le mot de passe",
     fullName: "Nom complet",
     phone: "Téléphone",
+    optional: "facultatif",
+    passwordHint: "8 caractères minimum.",
+    or: "ou",
+    google: "Continuer avec Google",
+    wait: "Veuillez patienter…",
     login: {
       title: "Bon retour parmi nous",
       subtitle: "Connectez-vous à votre compte Queen Store.",
@@ -497,12 +589,40 @@ export const fr: Dictionary = {
       submit: "Créer mon compte",
       hasAccount: "Déjà un compte ?",
       login: "Se connecter",
+      checkEmailTitle: "Vérifiez votre boîte e-mail",
+      checkEmailText: (email) =>
+        `Nous avons envoyé un lien de confirmation à ${email}. Cliquez dessus pour activer votre compte, puis connectez-vous.`,
     },
     forgot: {
       title: "Mot de passe oublié",
       subtitle: "Recevez un lien pour réinitialiser votre mot de passe.",
       submit: "Envoyer le lien",
       back: "Retour à la connexion",
+      sentTitle: "Lien envoyé",
+      sentText: "Si un compte existe pour cette adresse, vous recevrez un e-mail avec un lien pour choisir un nouveau mot de passe.",
+    },
+    reset: {
+      title: "Nouveau mot de passe",
+      subtitle: "Choisissez un nouveau mot de passe pour votre compte.",
+      submit: "Enregistrer le mot de passe",
+      success: "Votre mot de passe a été modifié.",
+      checking: "Vérification du lien…",
+      invalidTitle: "Lien invalide ou expiré",
+      invalidText: "Ce lien de réinitialisation n'est plus valable. Demandez-en un nouveau.",
+      requestNew: "Demander un nouveau lien",
+    },
+    errors: {
+      required: "Ce champ est obligatoire.",
+      invalidEmail: "Adresse e-mail invalide.",
+      nameTooShort: "Indiquez votre nom (2 caractères minimum).",
+      passwordTooShort: "Le mot de passe doit contenir au moins 8 caractères.",
+      passwordMismatch: "Les mots de passe ne correspondent pas.",
+      invalidCredentials: "E-mail ou mot de passe incorrect.",
+      emailNotConfirmed: "Confirmez d'abord votre adresse e-mail grâce au lien reçu.",
+      emailTaken: "Un compte existe déjà avec cette adresse e-mail.",
+      weakPassword: "Ce mot de passe est trop faible. Choisissez-en un plus long ou moins courant.",
+      rateLimited: "Trop de tentatives. Patientez quelques minutes avant de réessayer.",
+      generic: "Une erreur est survenue. Réessayez dans un instant.",
     },
   },
   account: {
@@ -516,6 +636,44 @@ export const fr: Dictionary = {
       { title: "Mes adresses", text: "Vos adresses de livraison enregistrées." },
       { title: "Mon profil", text: "Vos informations personnelles." },
     ],
+    hello: (name) => `Bonjour ${name}`,
+    loading: "Chargement…",
+    loadError: "Impossible de charger ces informations pour le moment.",
+    profileTitle: "Mon profil",
+    profileSaved: "Profil enregistré.",
+    save: "Enregistrer",
+    ordersTitle: "Mes commandes",
+    ordersEmptyTitle: "Aucune commande pour l'instant",
+    ordersEmptyText: "Vos commandes apparaîtront ici dès leur création.",
+    orderNumber: "Commande",
+    orderDate: "Date",
+    orderTotal: "Total",
+    orderStatus: {
+      pending: "En attente",
+      confirmed: "Confirmée",
+      processing: "En préparation",
+      shipped: "Expédiée",
+      delivered: "Livrée",
+      cancelled: "Annulée",
+      refunded: "Remboursée",
+    },
+    passwordTitle: "Changer de mot de passe",
+    currentPassword: "Mot de passe actuel",
+    newPassword: "Nouveau mot de passe",
+    passwordUpdated: "Mot de passe modifié.",
+    wrongCurrentPassword: "Le mot de passe actuel est incorrect.",
+    signOut: "Se déconnecter",
+    adminLink: "Espace administrateur",
+  },
+  admin: {
+    title: "Espace administrateur",
+    subtitle: "Vue d'ensemble de la boutique.",
+    note: "La gestion complète des produits, commandes et réglages arrive dans la prochaine étape.",
+    stats: { products: "Produits", orders: "Commandes", customers: "Clients", messages: "Messages" },
+    recentMessages: "Derniers messages",
+    noMessages: "Aucun message reçu pour l'instant.",
+    notifications: "Notifications",
+    noNotifications: "Aucune notification.",
   },
   contact: {
     eyebrow: "Contact",
@@ -530,6 +688,15 @@ export const fr: Dictionary = {
     name: "Nom",
     message: "Votre message",
     submit: "Envoyer",
+    sending: "Envoi…",
+    sentTitle: "Message envoyé",
+    sentText: "Merci ! Notre équipe vous répondra dès que possible.",
+    sendAnother: "Envoyer un autre message",
+    errors: {
+      rateLimited: "Vous avez envoyé plusieurs messages récemment. Réessayez dans une heure.",
+      invalid: "Vérifiez les champs : nom, e-mail valide et message de 10 caractères minimum.",
+      generic: "Le message n'a pas pu être envoyé. Réessayez dans un instant.",
+    },
   },
   about: {
     eyebrow: "À propos",
