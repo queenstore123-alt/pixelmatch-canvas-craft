@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-import { storeInfo } from "@/config/store";
+import { useStoreInfo } from "@/hooks/use-store-info";
 import { useI18n } from "@/i18n";
 
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -24,6 +24,7 @@ export function SiteFooter() {
     { to: "/confidentialite" as const, label: t.legal.privacy.title },
   ];
 
+  const storeInfo = useStoreInfo();
   const contactRows = [
     { label: t.contact.phone, value: storeInfo.phone },
     { label: t.contact.email, value: storeInfo.email },

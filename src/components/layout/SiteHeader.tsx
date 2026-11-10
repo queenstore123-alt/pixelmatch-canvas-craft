@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { mainNav } from "@/config/navigation";
+import { useAuth } from "@/hooks/use-auth";
 import { useShopState } from "@/hooks/use-cart";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -50,6 +51,7 @@ function HeaderSearch({ onDone, autoFocus }: { onDone?: () => void; autoFocus?: 
 export function SiteHeader() {
   const { t, dir } = useI18n();
   const { cartCount, wishlist } = useShopState();
+  const { user } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -107,8 +109,8 @@ export function SiteHeader() {
               <div className="mt-auto space-y-4 border-t p-5">
                 <div className="grid grid-cols-2 gap-2">
                   <Button variant="outline" asChild>
-                    <Link to="/compte" onClick={() => setMenuOpen(false)}>
-                      <User /> {t.nav.account}
+                    <Link to={user ? "/compte" : "/connexion"} onClick={() => setMenuOpen(false)}>
+                      <User /> {user ? t.nav.account : t.nav.login}
                     </Link>
                   </Button>
                   <Button variant="outline" asChild>
@@ -154,9 +156,10 @@ export function SiteHeader() {
                 <CountBadge count={wishlist.length} />
               </Link>
             </Button>
-            <Button variant="ghost" size="icon" asChild className="hidden sm:inline-flex">
-              <Link to="/compte" aria-label={t.nav.account}>
+            <Button variant="ghost" size="icon" asChild className="relative hidden sm:inline-flex">
+              <Link to={user ? "/compte" : "/connexion"} aria-label={user ? t.nav.account : t.nav.login}>
                 <User className="h-5 w-5" />
+                {user && <span className="absolute end-1.5 top-1.5 h-2 w-2 rounded-full bg-accent" aria-hidden="true" />}
               </Link>
             </Button>
             <Button variant="ghost" size="icon" asChild className="relative">

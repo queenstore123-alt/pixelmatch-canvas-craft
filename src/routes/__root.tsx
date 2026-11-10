@@ -16,6 +16,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/hooks/use-auth";
 import { ShopStateProvider } from "@/hooks/use-cart";
 import { I18nProvider, useI18n } from "@/i18n";
 
@@ -119,6 +120,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
+        <AuthProvider>
         <ShopStateProvider>
           <div className="flex min-h-screen flex-col">
             <SiteHeader />
@@ -130,6 +132,7 @@ function RootComponent() {
           </div>
           <Toaster position="bottom-center" />
         </ShopStateProvider>
+        </AuthProvider>
       </I18nProvider>
     </QueryClientProvider>
   );

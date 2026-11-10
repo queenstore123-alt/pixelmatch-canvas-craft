@@ -6,7 +6,8 @@ import { BackendNotice } from "@/components/common/BackendNotice";
 import { EmptyState } from "@/components/common/EmptyState";
 import { Button } from "@/components/ui/button";
 import { brandName } from "@/config/catalog";
-import { storeInfo, whatsappLink } from "@/config/store";
+import { whatsappLink } from "@/config/store";
+import { useStoreInfo } from "@/hooks/use-store-info";
 import { useShopState } from "@/hooks/use-cart";
 import { useFormatters } from "@/hooks/use-price";
 import { useI18n } from "@/i18n";
@@ -17,9 +18,11 @@ import { ColorSwatch } from "./ColorSwatch";
 import { PriceTag } from "./PriceTag";
 import { ProductGallery } from "./ProductGallery";
 import { QuantitySelector } from "./QuantitySelector";
+import { ReviewForm } from "./ReviewForm";
 
 export function ProductDetails({ product, reviews }: { product: Product; reviews: Review[] }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const description = (locale === "ar" ? product.descriptionAr : null) || product.description;
   const { storage: fmtStorage } = useFormatters();
   const { addToCart, toggleWishlist, isInWishlist } = useShopState();
   const [storage, setStorage] = useState<number | null>(product.storageOptions[0] ?? null);
@@ -28,6 +31,7 @@ export function ProductDetails({ product, reviews }: { product: Product; reviews
 
   const inStock = product.stock > 0;
   const saved = isInWishlist(product.id);
+  const storeInfo = useStoreInfo();
   const wa = whatsappLink(storeInfo.whatsappNumber, t.product.whatsappMessage(product.name));
 
   const onAdd = () => {
@@ -150,10 +154,10 @@ export function ProductDetails({ product, reviews }: { product: Product; reviews
             <BackendNotice message={t.backend.orders} />
           </div>
 
-          {product.description && (
+          {description && (
             <div className="border-t pt-6">
               <h2 className="mb-3 font-sans text-sm font-bold uppercase tracking-[0.15em]">{t.product.description}</h2>
-              <p className="leading-relaxed text-muted-foreground">{product.description}</p>
+              <p className="whitespace-pre-line leading-relaxed text-muted-foreground">{description}</p>
             </div>
           )}
 
@@ -171,7 +175,7 @@ export function ProductDetails({ product, reviews }: { product: Product; reviews
         </div>
       </div>
 
-      <ProductReviews reviews={reviews} />
+      <ProductReviews reviews={reviews} productId={product.id} />
     </div>
   );
 }
@@ -185,13 +189,16 @@ function SpecRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function ProductReviews({ reviews }: { reviews: Review[] }) {
+export function ProductReviews({ reviews, productId }: { reviews: Review[]; productId: string }) {
   const { t } = useI18n();
   return (
     <section className="mt-20" aria-labelledby="reviews-title">
       <h2 id="reviews-title" className="mb-8 text-3xl md:text-4xl">
         {t.product.reviews}
       </h2>
+      <div className="mb-8">
+        <ReviewForm productId={productId} />
+      </div>
       {reviews.length === 0 ? (
         <EmptyState icon={ShieldCheck} title={t.product.noReviewsTitle} text={t.product.noReviewsText} compact />
       ) : (

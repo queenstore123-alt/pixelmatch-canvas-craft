@@ -6,7 +6,8 @@ import { BackendNotice } from "@/components/common/BackendNotice";
 import { EmptyState } from "@/components/common/EmptyState";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Button } from "@/components/ui/button";
-import { storeInfo, whatsappLink } from "@/config/store";
+import { whatsappLink } from "@/config/store";
+import { useStoreInfo } from "@/hooks/use-store-info";
 import { useI18n } from "@/i18n";
 
 const whyIcons = [BadgeCheck, Eye, Headphones, Receipt];
@@ -95,6 +96,7 @@ export function Testimonials() {
 export function WhatsAppSection() {
   const { t } = useI18n();
   const w = t.home.whatsapp;
+  const storeInfo = useStoreInfo();
   const link = whatsappLink(storeInfo.whatsappNumber);
   return (
     <section className="container-page py-6">
