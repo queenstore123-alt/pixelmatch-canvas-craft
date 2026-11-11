@@ -6,7 +6,8 @@ import { DEFAULT_LOCALE, getDirection } from "@/i18n";
 import { addCartItem, cartSubtotal } from "@/lib/cart";
 import { discountPercent, formatPrice } from "@/lib/format";
 import { filterProducts, parseShopSearch, sortProducts } from "@/lib/product-filters";
-import { listProducts } from "@/services/products";
+import { safeRedirect } from "@/lib/auth-helpers";
+import { mapProductRow, type ProductRow } from "@/lib/product-mapper";
 import type { CartItem } from "@/types/cart";
 import type { Product } from "@/types/product";
 
@@ -27,6 +28,7 @@ function product(over: Partial<Product>): Product {
     images: [],
     specs: [],
     description: "",
+    descriptionAr: null,
     stock: 1,
     flags: { featured: false, newArrival: false, bestSeller: false, onOffer: false },
     createdAt: "2026-01-01",
@@ -61,9 +63,60 @@ describe("prices in Tunisian Dinar", () => {
   });
 });
 
-describe("no fake inventory", () => {
-  it("returns no products until a backend is connected", async () => {
-    expect(await listProducts()).toEqual([]);
+describe("database product mapping", () => {
+  const row: ProductRow = {
+    id: "11111111-1111-1111-1111-111111111111",
+    slug: "iphone-13",
+    name: "iPhone 13",
+    condition: "excellent",
+    price: 1450,
+    compare_at_price: 1600,
+    description_fr: "Très bon état",
+    description_ar: null,
+    specs: [{ label: "Batterie", value: "88 %" }, { bad: true }],
+    is_featured: true,
+    is_new_arrival: false,
+    is_best_seller: false,
+    is_on_offer: true,
+    sales_count: 3,
+    published_at: "2026-05-01T00:00:00Z",
+    created_at: "2026-04-01T00:00:00Z",
+    brand: { slug: "apple" },
+    category: { slug: "refurbished" },
+    variants: [
+      { storage_gb: 256, color: "blue", stock: 2, is_active: true },
+      { storage_gb: 128, color: "black", stock: 1, is_active: true },
+      { storage_gb: 512, color: "red", stock: 9, is_active: false },
+    ],
+    images: [
+      { storage_path: "p/2.jpg", url: "", alt_fr: null, sort_order: 2 },
+      { storage_path: "p/1.jpg", url: "", alt_fr: "Face", sort_order: 1 },
+    ],
+  };
+  const p = mapProductRow(row, { "p/1.jpg": "https://signed/1", "p/2.jpg": "https://signed/2" });
+
+  it("counts stock only from active variants", () => {
+    expect(p.stock).toBe(3);
+    expect(p.storageOptions).toEqual([128, 256]);
+  });
+  it("keeps the old price only when it is higher than the price", () => {
+    expect(p.oldPrice).toBe(1600);
+    expect(mapProductRow({ ...row, compare_at_price: 1000 }).oldPrice).toBeNull();
+  });
+  it("orders images and uses signed links for stored files", () => {
+    expect(p.images.map((i) => i.url)).toEqual(["https://signed/1", "https://signed/2"]);
+  });
+  it("ignores malformed specs", () => {
+    expect(p.specs).toEqual([{ label: "Batterie", value: "88 %" }]);
+  });
+});
+
+describe("post-login redirects", () => {
+  it("only allows same-site paths", () => {
+    expect(safeRedirect("/favoris")).toBe("/favoris");
+    expect(safeRedirect("//evil.example")).toBe("/compte");
+    expect(safeRedirect("https://evil.example")).toBe("/compte");
+    expect(safeRedirect(undefined)).toBe("/compte");
   });
 });
 

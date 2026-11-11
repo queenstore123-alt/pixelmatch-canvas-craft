@@ -12,7 +12,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/connexion")({
   validateSearch: (search: Record<string, unknown>): { redirect?: string } =>
-    typeof search.redirect === "string" ? { redirect: search.redirect } : {},
+    typeof search["redirect"] === "string" ? { redirect: search["redirect"] } : {},
   head: () => ({ meta: pageMeta("Connexion — Queen Store", "Connectez-vous à votre compte Queen Store.") }),
   component: LoginPage,
 });

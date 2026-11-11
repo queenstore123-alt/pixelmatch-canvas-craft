@@ -1,11 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
+import { useAuth } from "@/hooks/use-auth";
 import { addCartItem, cartCount, cartLineKey, cartSubtotal, clampQuantity } from "@/lib/cart";
+import { addToAccountWishlist, fetchAccountWishlist, removeFromAccountWishlist } from "@/services/wishlist";
 import type { CartItem, WishlistItem } from "@/types/cart";
 
 /**
- * Guest cart & wishlist, persisted in this browser only.
- * Nothing is sent to a server; orders are not possible until a backend is connected.
+ * Cart (this browser only) and wishlist. The wishlist is kept in this browser for
+ * guests and synced to the customer's account once they sign in.
  */
 
 const CART_KEY = "queen-store-cart";
@@ -40,6 +42,10 @@ export function ShopStateProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<WishlistItem[]>([]);
   const hydrated = useRef(false);
+  const { user } = useAuth();
+  const userId = user?.id ?? null;
+  const wishlistRef = useRef<WishlistItem[]>([]);
+  wishlistRef.current = wishlist;
 
   useEffect(() => {
     setCart(readJson<CartItem>(CART_KEY));
@@ -55,6 +61,30 @@ export function ShopStateProvider({ children }: { children: ReactNode }) {
     if (hydrated.current) window.localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
   }, [wishlist]);
 
+  // On sign-in: push guest favourites to the account, then load the account's list.
+  useEffect(() => {
+    if (!userId) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const local = readJson<WishlistItem>(WISHLIST_KEY);
+        await addToAccountWishlist(userId, local.map((i) => i.productId)).catch((e: unknown) => console.error("Wishlist sync failed", e));
+        const remote = await fetchAccountWishlist(userId);
+        if (cancelled) return;
+        setWishlist((current) => {
+          const merged = [...remote];
+          for (const item of current) if (!merged.some((m) => m.productId === item.productId)) merged.push(item);
+          return merged;
+        });
+      } catch (e) {
+        console.error("Loading wishlist failed", e);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
   const addToCart = useCallback((item: CartItem) => setCart((c) => addCartItem(c, item)), []);
 
   const updateQuantity = useCallback((lineKey: string, quantity: number) => {
@@ -69,16 +99,24 @@ export function ShopStateProvider({ children }: { children: ReactNode }) {
 
   const toggleWishlist = useCallback(
     (item: WishlistItem) => {
-      const exists = wishlist.some((w) => w.productId === item.productId);
+      const exists = wishlistRef.current.some((w) => w.productId === item.productId);
       setWishlist((w) => (exists ? w.filter((x) => x.productId !== item.productId) : [...w, item]));
+      if (userId) {
+        const op = exists ? removeFromAccountWishlist(userId, item.productId) : addToAccountWishlist(userId, [item.productId]);
+        op.catch((e: unknown) => console.error("Wishlist update failed", e));
+      }
       return !exists;
     },
-    [wishlist],
+    [userId],
   );
 
-  const removeFromWishlist = useCallback((productId: string) => {
-    setWishlist((w) => w.filter((x) => x.productId !== productId));
-  }, []);
+  const removeFromWishlist = useCallback(
+    (productId: string) => {
+      setWishlist((w) => w.filter((x) => x.productId !== productId));
+      if (userId) removeFromAccountWishlist(userId, productId).catch((e: unknown) => console.error("Wishlist update failed", e));
+    },
+    [userId],
+  );
 
   const value = useMemo<ShopStateValue>(
     () => ({

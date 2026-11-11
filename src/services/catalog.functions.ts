@@ -17,7 +17,7 @@ const PRODUCT_SELECT = `
   images:product_images(storage_path, url, alt_fr, sort_order)
 `;
 
-const SIGNED_URL_TTL_SECONDS = 60 * 60 * 24;
+const SIGNED_URL_TTL_SECONDS = 60 * 60 * 24 * 7;
 
 async function loadDb() {
   const { createPublicDbClient } = await import("@/lib/public-db.server");
@@ -145,7 +145,7 @@ export const submitContactMessage = createServerFn({ method: "POST" })
       _name: data.name,
       _email: data.email,
       _message: data.message,
-      _phone: data.phone || undefined,
+      ...(data.phone ? { _phone: data.phone } : {}),
     });
     if (!error) return { ok: true };
     if (error.message.includes("rate_limited")) return { ok: false, error: "rate_limited" };

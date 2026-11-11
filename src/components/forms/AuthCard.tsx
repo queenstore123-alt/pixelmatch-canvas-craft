@@ -24,9 +24,9 @@ export function AuthCard({ title, subtitle, children, footer }: { title: string;
 type FormFieldProps = Omit<ComponentProps<typeof Input>, "id"> & {
   id: string;
   label: string;
-  hint?: string;
-  error?: string | null;
-  className?: string;
+  hint?: string | undefined;
+  error?: string | null | undefined;
+  className?: string | undefined;
 };
 
 export function FormField({ id, label, hint, error, className, ...inputProps }: FormFieldProps) {

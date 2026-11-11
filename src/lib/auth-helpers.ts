@@ -16,7 +16,7 @@ export function safeRedirect(value: unknown, fallback = "/compte"): string {
 }
 
 /** Maps auth error responses to friendly, translated messages (never raw provider text). */
-export function authErrorMessage(error: { message?: string; code?: string; status?: number } | null, t: Dictionary): string {
+export function authErrorMessage(error: { message?: string | undefined; code?: string | undefined; status?: number | undefined } | null, t: Dictionary): string {
   const e = t.auth.errors;
   if (!error) return e.generic;
   const code = error.code ?? "";
