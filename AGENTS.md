@@ -34,8 +34,9 @@ use the editor.
 - All UI text lives in `src/i18n/fr.ts` (source of truth + `Dictionary` type) and `src/i18n/ar.ts`; components read it via `useI18n().t`. Why: one place to translate, and the type forces Arabic to stay complete.
 - Locale is client state (localStorage) applied to `<html lang dir>`; SSR always renders the default locale. Why: no locale in URLs, avoids hydration mismatch.
 - Use logical Tailwind utilities (`ms-/me-/ps-/pe-/start-/end-`, `rtl:` variants) instead of left/right. Why: Arabic RTL must mirror correctly.
-- Product data is read only through `src/services/products.ts` (TanStack Query options); it returns empty results until a backend is connected. Why: never show invented inventory; swap bodies for real queries later.
-- Store contact details live in `src/config/store.ts` as `null` until provided; UI shows an "information coming soon" state. Why: no invented business information.
-- Features without a backend (auth, orders, newsletter, contact form, reviews) render disabled with `BackendNotice`. Why: never simulate working functionality.
-- Cart and wishlist are guest-only browser storage via `useShopState`. Why: works without a backend; move to the database when accounts exist.
+- Product data is read only through `src/services/products.ts` (TanStack Query options) backed by public server functions in `src/services/catalog.functions.ts`. Why: one access path; only published rows are ever shown.
+- Store contact details come from the `store_settings` table via `useStoreInfo()`; empty values show an "information coming soon" state. Why: no invented business information.
+- Features not yet built (checkout/orders, newsletter, full admin management) render disabled with `BackendNotice`. Why: never simulate working functionality.
+- Cart is browser storage; wishlist is browser storage for guests and synced to `wishlists` on sign-in, via `useShopState`. Why: guests keep working, accounts keep favourites.
+- Security lives in the database: RLS + minimal grants, roles only in `user_roles`, admins promoted only via service-role `promote_to_admin`; run `bun scripts/security-check.ts` after any schema change. Why: route guards are UX only.
 - Page routes use French URL slugs (`/boutique`, `/panier`, …) and each defines its own `head()` via `pageMeta`.
