@@ -26,6 +26,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -65,6 +66,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description_ar?: string | null
@@ -108,6 +110,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -149,6 +152,7 @@ export type Database = {
           zone_name_ar: string
           zone_name_fr: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           estimated_days_max?: number | null
@@ -195,6 +199,7 @@ export type Database = {
           used_count: number
           value: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -229,7 +234,7 @@ export type Database = {
       }
       homepage_sections: {
         Row: {
-          config: Json
+          config: NonNullable<Json>
           created_at: string
           id: string
           image_path: string | null
@@ -244,8 +249,9 @@ export type Database = {
           title_fr: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string
           id?: string
           image_path?: string | null
@@ -261,7 +267,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string
           id?: string
           image_path?: string | null
@@ -290,6 +296,7 @@ export type Database = {
           updated_at: string
           variant_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -342,6 +349,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           audience?: Database["public"]["Enums"]["notification_audience"]
           body?: string | null
@@ -383,6 +391,7 @@ export type Database = {
           updated_at: string
           variant_id: string | null
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           created_at?: string
@@ -459,6 +468,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           city: string
           created_at?: string
@@ -528,6 +538,7 @@ export type Database = {
           url: string
           variant_id: string | null
         }
+        ComputedFields: never
         Insert: {
           alt_ar?: string | null
           alt_fr?: string | null
@@ -582,6 +593,7 @@ export type Database = {
           storage_gb: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           created_at?: string
@@ -635,10 +647,11 @@ export type Database = {
           published_at: string | null
           sales_count: number
           slug: string
-          specs: Json
+          specs: NonNullable<Json>
           status: Database["public"]["Enums"]["product_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           category_id: string
@@ -657,7 +670,7 @@ export type Database = {
           published_at?: string | null
           sales_count?: number
           slug: string
-          specs?: Json
+          specs?: NonNullable<Json>
           status?: Database["public"]["Enums"]["product_status"]
           updated_at?: string
         }
@@ -679,7 +692,7 @@ export type Database = {
           published_at?: string | null
           sales_count?: number
           slug?: string
-          specs?: Json
+          specs?: NonNullable<Json>
           status?: Database["public"]["Enums"]["product_status"]
           updated_at?: string
         }
@@ -710,6 +723,7 @@ export type Database = {
           preferred_locale: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -742,6 +756,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           comment: string
@@ -794,6 +809,7 @@ export type Database = {
           updated_at: string
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -842,6 +858,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -866,6 +883,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -903,7 +921,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_allowed_image: { Args: { _name: string }; Returns: boolean }
       is_published_product_image: { Args: { _path: string }; Returns: boolean }
       promote_to_admin: { Args: { _email: string }; Returns: string }
