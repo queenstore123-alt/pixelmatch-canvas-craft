@@ -14,6 +14,7 @@ export function CrownMark({ className }: { className?: string }) {
 
 export function Logo({
   className,
+  inverse = false,
 }: {
   className?: string;
   inverse?: boolean;
@@ -21,14 +22,30 @@ export function Logo({
   return (
     <Link
       to="/"
-      className={cn("inline-flex items-center", className)}
+      className={cn("group inline-flex items-center gap-2.5", className)}
       aria-label="Queen Store"
     >
-      <img
-        src="/IMG_2738-Photoroom.png"
-        alt="QUEEN STORE"
-        className="h-12 w-auto max-w-[180px] object-contain"
-      />
+      <CrownMark className="h-12 w-auto transition-transform duration-300 group-hover:scale-105" />
+
+      <span className="flex flex-col leading-none" dir="ltr">
+        <span
+          className={cn(
+            "font-logo text-[1.45rem] font-bold tracking-[0.08em]",
+            inverse ? "text-white" : "text-foreground"
+          )}
+        >
+          QUEEN
+        </span>
+
+        <span
+          className={cn(
+            "mt-1 text-[0.55rem] font-bold tracking-[0.55em]",
+            inverse ? "text-white/70" : "text-muted-foreground"
+          )}
+        >
+          STORE
+        </span>
+      </span>
     </Link>
   );
 }
