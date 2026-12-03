@@ -47,7 +47,7 @@ export const fetchPublishedProducts = createServerFn({ method: "GET" }).handler(
     .limit(500);
   if (error) {
     console.error("Loading products failed", error.message);
-    throw new Error("catalog_unavailable");
+    return [];
   }
   const rows = (data ?? []) as unknown as ProductRow[];
   const urls = await signImages(db, rows);
@@ -66,7 +66,7 @@ export const fetchPublishedProduct = createServerFn({ method: "GET" })
       .maybeSingle();
     if (error) {
       console.error("Loading product failed", error.message);
-      throw new Error("catalog_unavailable");
+      return null;
     }
     if (!row) return null;
     const productRow = row as unknown as ProductRow;
