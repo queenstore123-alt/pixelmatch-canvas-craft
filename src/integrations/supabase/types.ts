@@ -386,6 +386,7 @@ export type Database = {
           product_id: string | null
           product_name: string
           quantity: number
+          sku: string | null
           storage_gb: number | null
           unit_price: number
           updated_at: string
@@ -401,6 +402,7 @@ export type Database = {
           product_id?: string | null
           product_name: string
           quantity: number
+          sku?: string | null
           storage_gb?: number | null
           unit_price: number
           updated_at?: string
@@ -415,6 +417,7 @@ export type Database = {
           product_id?: string | null
           product_name?: string
           quantity?: number
+          sku?: string | null
           storage_gb?: number | null
           unit_price?: number
           updated_at?: string
@@ -446,6 +449,7 @@ export type Database = {
       }
       orders: {
         Row: {
+          address_extra: string | null
           city: string
           created_at: string
           customer_email: string | null
@@ -456,6 +460,7 @@ export type Database = {
           discount_code_id: string | null
           governorate: string
           id: string
+          idempotency_key: string | null
           notes: string | null
           order_number: string
           payment_method: string | null
@@ -470,6 +475,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          address_extra?: string | null
           city: string
           created_at?: string
           customer_email?: string | null
@@ -480,6 +486,7 @@ export type Database = {
           discount_code_id?: string | null
           governorate: string
           id?: string
+          idempotency_key?: string | null
           notes?: string | null
           order_number?: string
           payment_method?: string | null
@@ -493,6 +500,7 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
+          address_extra?: string | null
           city?: string
           created_at?: string
           customer_email?: string | null
@@ -503,6 +511,7 @@ export type Database = {
           discount_code_id?: string | null
           governorate?: string
           id?: string
+          idempotency_key?: string | null
           notes?: string | null
           order_number?: string
           payment_method?: string | null
@@ -630,10 +639,15 @@ export type Database = {
       }
       products: {
         Row: {
+          accessories_ar: string | null
+          accessories_fr: string | null
+          battery_health: number | null
           brand_id: string
           category_id: string
           compare_at_price: number | null
           condition: Database["public"]["Enums"]["product_condition"]
+          cosmetic_condition_ar: string | null
+          cosmetic_condition_fr: string | null
           created_at: string
           description_ar: string | null
           description_fr: string | null
@@ -650,13 +664,20 @@ export type Database = {
           specs: NonNullable<Json>
           status: Database["public"]["Enums"]["product_status"]
           updated_at: string
+          warranty_ar: string | null
+          warranty_fr: string | null
         }
         ComputedFields: never
         Insert: {
+          accessories_ar?: string | null
+          accessories_fr?: string | null
+          battery_health?: number | null
           brand_id: string
           category_id: string
           compare_at_price?: number | null
           condition: Database["public"]["Enums"]["product_condition"]
+          cosmetic_condition_ar?: string | null
+          cosmetic_condition_fr?: string | null
           created_at?: string
           description_ar?: string | null
           description_fr?: string | null
@@ -673,12 +694,19 @@ export type Database = {
           specs?: NonNullable<Json>
           status?: Database["public"]["Enums"]["product_status"]
           updated_at?: string
+          warranty_ar?: string | null
+          warranty_fr?: string | null
         }
         Update: {
+          accessories_ar?: string | null
+          accessories_fr?: string | null
+          battery_health?: number | null
           brand_id?: string
           category_id?: string
           compare_at_price?: number | null
           condition?: Database["public"]["Enums"]["product_condition"]
+          cosmetic_condition_ar?: string | null
+          cosmetic_condition_fr?: string | null
           created_at?: string
           description_ar?: string | null
           description_fr?: string | null
@@ -695,6 +723,8 @@ export type Database = {
           specs?: NonNullable<Json>
           status?: Database["public"]["Enums"]["product_status"]
           updated_at?: string
+          warranty_ar?: string | null
+          warranty_fr?: string | null
         }
         Relationships: [
           {
@@ -794,8 +824,13 @@ export type Database = {
           address: string | null
           created_at: string
           currency: string
+          default_delivery_fee: number | null
+          delivery_days_max: number | null
+          delivery_days_min: number | null
+          delivery_enabled: boolean
           email: string | null
           facebook_url: string | null
+          free_delivery_threshold: number | null
           id: string
           instagram_url: string | null
           logo_path: string | null
@@ -814,8 +849,13 @@ export type Database = {
           address?: string | null
           created_at?: string
           currency?: string
+          default_delivery_fee?: number | null
+          delivery_days_max?: number | null
+          delivery_days_min?: number | null
+          delivery_enabled?: boolean
           email?: string | null
           facebook_url?: string | null
+          free_delivery_threshold?: number | null
           id?: string
           instagram_url?: string | null
           logo_path?: string | null
@@ -833,8 +873,13 @@ export type Database = {
           address?: string | null
           created_at?: string
           currency?: string
+          default_delivery_fee?: number | null
+          delivery_days_max?: number | null
+          delivery_days_min?: number | null
+          delivery_enabled?: boolean
           email?: string | null
           facebook_url?: string | null
+          free_delivery_threshold?: number | null
           id?: string
           instagram_url?: string | null
           logo_path?: string | null
@@ -913,6 +958,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      _price_cart: {
+        Args: { _governorate: string; _items: Json; _lock: boolean }
+        Returns: Json
+      }
       can_review_product: { Args: { _product_id: string }; Returns: boolean }
       has_role: {
         Args: {
@@ -924,7 +973,16 @@ export type Database = {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_allowed_image: { Args: { _name: string }; Returns: boolean }
       is_published_product_image: { Args: { _path: string }; Returns: boolean }
+      normalize_tn_phone: { Args: { _phone: string }; Returns: string }
+      place_order: {
+        Args: { _customer: Json; _idempotency_key: string; _items: Json }
+        Returns: Json
+      }
       promote_to_admin: { Args: { _email: string }; Returns: string }
+      quote_order: {
+        Args: { _governorate?: string; _items: Json }
+        Returns: Json
+      }
       revoke_admin: { Args: { _email: string }; Returns: string }
       submit_contact_message: {
         Args: {
