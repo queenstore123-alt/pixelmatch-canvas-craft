@@ -116,7 +116,7 @@ function SettingsPage() {
       return;
     }
     setBusy(true);
-    const { error } = await supabase.from("store_settings").update({
+    const { data, error } = await supabase.from("store_settings").update({
       store_name: form.store_name.trim(),
       whatsapp_number: form.whatsapp_number.trim() || null,
       phone: form.phone.trim() || null,
@@ -132,9 +132,9 @@ function SettingsPage() {
       free_delivery_threshold: threshold,
       delivery_days_min: minDays,
       delivery_days_max: maxDays,
-    }).eq("id", query.data.id);
+    }).eq("id", query.data.id).select("id").single();
     setBusy(false);
-    if (error) {
+    if (error || !data) {
       toast.error(a.saveError);
       return;
     }
