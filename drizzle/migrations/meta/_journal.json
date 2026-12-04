@@ -50,6 +50,13 @@
       "when": 1796408000000,
       "tag": "0006_live_schema_compatibility",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796408500000,
+      "tag": "0007_legacy_catalog_admin_compatibility",
+      "breakpoints": true
     }
   ]
 }
