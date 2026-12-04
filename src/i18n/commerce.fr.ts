@@ -87,7 +87,7 @@ export const commerceFr = {
     moved: "Ajouté au panier",
   },
   admin: {
-    nav: { overview: "Vue d'ensemble", products: "Produits", orders: "Commandes", categories: "Catégories", customers: "Clients", reviews: "Avis", messages: "Messages", brands: "Marques", settings: "Réglages" },
+    nav: { overview: "Vue d'ensemble", products: "Produits", orders: "Commandes", categories: "Catégories", customers: "Clients", reviews: "Avis", messages: "Messages", homepage: "Accueil", brands: "Marques", settings: "Réglages" },
     saved: "Enregistré.",
     saveError: "L'enregistrement a échoué. Vérifiez les champs.",
     save: "Enregistrer",
@@ -169,6 +169,7 @@ export const commerceFr = {
     },
     categories: { title: "Catégories", empty: "Aucune catégorie pour l'instant.", nameFr: "Nom (français)", nameAr: "Nom (arabe)", slug: "Identifiant URL", descriptionFr: "Description (français)", descriptionAr: "Description (arabe)", active: "Visible", add: "Ajouter une catégorie", edit: "Modifier la catégorie" },
     customers: { title: "Clients", empty: "Aucun client pour l'instant.", name: "Nom", phone: "Téléphone", locale: "Langue", joined: "Inscription" },
+    homepage: { title: "Sections de la page d'accueil", section: "Section", titleFr: "Titre (français)", titleAr: "Titre (arabe)", subtitleFr: "Sous-titre (français)", subtitleAr: "Sous-titre (arabe)", image: "URL de l'image", link: "Lien", active: "Afficher cette section", order: "Ordre d'affichage", save: "Enregistrer la section" },
     reviews: { title: "Avis clients", empty: "Aucun avis pour l'instant.", status: { pending: "En attente", approved: "Approuvé", rejected: "Refusé" }, approve: "Approuver", reject: "Refuser", updated: "Avis mis à jour.", updateError: "Impossible de modifier l'avis." },
     messages: { title: "Messages clients", empty: "Aucun message pour l'instant.", status: { new: "Nouveau", read: "Lu", archived: "Archivé" }, markRead: "Marquer comme lu", archive: "Archiver", updated: "Message mis à jour.", updateError: "Impossible de modifier le message." },
     brands: { title: "Marques", name: "Nom de la marque", slug: "Identifiant", active: "Visible", add: "Ajouter la marque" },
