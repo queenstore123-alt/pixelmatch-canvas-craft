@@ -83,6 +83,7 @@ ALTER TABLE public.homepage_sections
   ADD COLUMN IF NOT EXISTS image_path text,
   ADD COLUMN IF NOT EXISTS image_url text,
   ADD COLUMN IF NOT EXISTS link_url text,
+  ADD COLUMN IF NOT EXISTS is_active boolean,
   ADD COLUMN IF NOT EXISTS subtitle_ar text,
   ADD COLUMN IF NOT EXISTS subtitle_fr text,
   ADD COLUMN IF NOT EXISTS title_ar text,
