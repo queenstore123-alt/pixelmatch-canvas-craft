@@ -91,7 +91,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
 
       <div className="mt-4 space-y-1.5 px-1">
         <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-          {brandName(product.brandSlug)}
+          {product.brandName ?? brandName(product.brandSlug)}
         </p>
         <h3 className="font-sans text-[0.95rem] font-semibold leading-snug">
           <Link to="/produit/$slug" params={{ slug: product.slug }} className="hover:text-accent">

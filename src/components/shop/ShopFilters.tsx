@@ -1,9 +1,11 @@
+import { brandsQuery } from "@/services/products";
+import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ColorSwatch } from "@/components/product/ColorSwatch";
-import { brands, categorySlugs, colorKeys, storageOptions } from "@/config/catalog";
+import { categorySlugs, colorKeys, storageOptions } from "@/config/catalog";
 import { useFormatters } from "@/hooks/use-price";
 import { useI18n } from "@/i18n";
 import type { ShopSearch } from "@/lib/product-filters";
@@ -37,6 +39,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 }
 
 export function ShopFilters({ search, onChange, onReset }: { search: ShopSearch; onChange: (patch: Patch) => void; onReset: () => void }) {
+  const { data: brands = [] } = useQuery(brandsQuery());
   const { t } = useI18n();
   const { storage: fmtStorage } = useFormatters();
   const [min, setMin] = useState(search.min?.toString() ?? "");

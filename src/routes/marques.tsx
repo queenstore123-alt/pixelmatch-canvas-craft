@@ -1,8 +1,10 @@
+import { brandsQuery } from "@/services/products";
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { BrandTile } from "@/components/catalog/BrandTile";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { brands } from "@/config/catalog";
+
 import { useI18n } from "@/i18n";
 
 export const Route = createFileRoute("/marques")({
@@ -20,6 +22,7 @@ export const Route = createFileRoute("/marques")({
 });
 
 function BrandsPage() {
+  const { data: brands = [] } = useQuery(brandsQuery());
   const { t } = useI18n();
   return (
     <>

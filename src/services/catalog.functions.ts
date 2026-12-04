@@ -10,10 +10,10 @@ import type { Product, Review } from "@/types/product";
  */
 
 const PRODUCT_SELECT = `
-  id, slug, name, condition, price, compare_at_price, description_fr, description_ar, specs,
+  id, slug, name, condition, price, compare_at_price, description_fr, description_ar, specs, cosmetic_condition_fr, cosmetic_condition_ar, battery_health, accessories_fr, accessories_ar, warranty_fr, warranty_ar,
   is_featured, is_new_arrival, is_best_seller, is_on_offer, sales_count, published_at, created_at,
-  brand:brands(slug), category:categories(slug),
-  variants:product_variants(storage_gb, color, stock, is_active),
+  brand:brands(slug, name), category:categories(slug),
+  variants:product_variants(id, sku, price, storage_gb, color, stock, is_active),
   images:product_images(storage_path, url, alt_fr, sort_order)
 `;
 
@@ -153,3 +153,7 @@ export const submitContactMessage = createServerFn({ method: "POST" })
     console.error("Contact submission failed", error.message);
     return { ok: false, error: "unavailable" };
   });
+
+export const fetchBrands = createServerFn({ method: "GET" }).handler(async () => {
+ const db = await loadDb(); const {data,error} = await db.from("brands").select("id,slug,name").eq("is_active",true).order("sort_order"); if(error) throw new Error("catalog_unavailable"); return data ?? [];
+});

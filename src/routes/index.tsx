@@ -1,3 +1,5 @@
+import { brandsQuery } from "@/services/products";
+import { useQuery } from "@tanstack/react-query";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -10,7 +12,7 @@ import { DeliveryInfo, Newsletter, Testimonials, WhatsAppSection, WhyChooseUs } 
 import { OffersBanner } from "@/components/home/OffersBanner";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
 import { Button } from "@/components/ui/button";
-import { brands, categorySlugs } from "@/config/catalog";
+import { categorySlugs } from "@/config/catalog";
 import { useI18n } from "@/i18n";
 import { sortProducts } from "@/lib/product-filters";
 import { productsQuery } from "@/services/products";
@@ -37,6 +39,7 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const { data: brands = [] } = useQuery(brandsQuery());
   const { t } = useI18n();
   const { data: products } = useSuspenseQuery(productsQuery());
 

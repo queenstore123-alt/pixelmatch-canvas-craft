@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 
 import type { Product, Review } from "@/types/product";
 
-import { fetchApprovedReviews, fetchPublishedProduct, fetchPublishedProducts, fetchStoreSettings } from "./catalog.functions";
+import { fetchBrands, fetchApprovedReviews, fetchPublishedProduct, fetchPublishedProducts, fetchStoreSettings } from "./catalog.functions";
 
 /**
  * Product data service. Reads published products from the database; the
@@ -32,3 +32,5 @@ export const productReviewsQuery = (productId: string) =>
 
 export const storeSettingsQuery = () =>
   queryOptions({ queryKey: ["store-settings"], queryFn: () => fetchStoreSettings(), staleTime: 5 * 60_000 });
+
+export const brandsQuery = () => queryOptions({queryKey:["brands"],queryFn:()=>fetchBrands(),staleTime:60_000});

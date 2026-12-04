@@ -1,6 +1,8 @@
+import { commerceAr } from "./commerce.ar";
 import type { Dictionary } from "./fr";
 
 export const ar: Dictionary = {
+  commerce: commerceAr,
   langName: "العربية",
   common: {
     currency: "د.ت",

@@ -1,3 +1,4 @@
+import { OrderDetails } from "@/components/shop/OrderDetails";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LogOut, Package, ShieldCheck } from "lucide-react";
@@ -75,6 +76,7 @@ function Card({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function OrdersCard() {
+  const [expanded,setExpanded]=useState<string|null>(null);
   const { t, locale } = useI18n();
   const { user } = useAuth();
   const { price } = useFormatters();
@@ -85,6 +87,7 @@ function OrdersCard() {
       const { data, error } = await supabase
         .from("orders")
         .select("id, order_number, status, total, created_at")
+        .eq("user_id", user?.id ?? "")
         .order("created_at", { ascending: false })
         .limit(50);
       if (error) throw error;
@@ -113,7 +116,8 @@ function OrdersCard() {
       ) : (
         <ul className="divide-y">
           {orders.data.map((o) => (
-            <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
+            <li key={o.id} className="py-3 text-sm">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-semibold" dir="ltr">
                   {o.order_number}
@@ -124,6 +128,8 @@ function OrdersCard() {
               </div>
               <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold">{t.account.orderStatus[o.status]}</span>
               <span className="font-bold">{price(Number(o.total))}</span>
+              <Button size="sm" variant="outline" onClick={()=>setExpanded(expanded===o.id?null:o.id)}>{expanded===o.id?t.commerce.orders.hide:t.commerce.orders.details}</Button></div>
+              {expanded===o.id&&<OrderDetails id={o.id}/>}
             </li>
           ))}
         </ul>

@@ -46,6 +46,7 @@ function WishlistPage() {
                     {item.name}
                   </Link>
                   <p className="mt-1 text-sm font-bold">{price(item.price)}</p>
+                  <Button variant="link" size="sm" className="px-0" asChild><Link to="/produit/$slug" params={{slug:item.slug}}>{t.commerce.wishlist.chooseOption}</Link></Button>
                 </div>
                 <Button variant="ghost" size="icon-sm" onClick={() => removeFromWishlist(item.productId)} aria-label={t.wishlist.remove}>
                   <X />

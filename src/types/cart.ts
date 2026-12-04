@@ -1,6 +1,7 @@
 import type { ColorKey } from "./product";
 
 export interface CartItem {
+  variantId?: string;
   productId: string;
   slug: string;
   name: string;

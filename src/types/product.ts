@@ -32,7 +32,14 @@ export interface ProductFlags {
   onOffer: boolean;
 }
 
+export interface ProductVariant {
+  id: string; storageGb: number | null; color: ColorKey | null; price: number; stock: number; sku: string | null;
+}
+
 export interface Product {
+  variants?: ProductVariant[];
+  brandName?: string;
+  deviceDetails?: { cosmetic: string | null; cosmeticAr: string | null; battery: number | null; accessories: string | null; accessoriesAr: string | null; warranty: string | null; warrantyAr: string | null };
   id: string;
   slug: string;
   name: string;

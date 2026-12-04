@@ -466,6 +466,7 @@ export type Database = {
           payment_method: string | null
           payment_status: Database["public"]["Enums"]["payment_status"]
           postal_code: string | null
+          request_fingerprint: string | null
           shipping_address: string
           status: Database["public"]["Enums"]["order_status"]
           subtotal: number
@@ -492,6 +493,7 @@ export type Database = {
           payment_method?: string | null
           payment_status?: Database["public"]["Enums"]["payment_status"]
           postal_code?: string | null
+          request_fingerprint?: string | null
           shipping_address: string
           status?: Database["public"]["Enums"]["order_status"]
           subtotal: number
@@ -517,6 +519,7 @@ export type Database = {
           payment_method?: string | null
           payment_status?: Database["public"]["Enums"]["payment_status"]
           postal_code?: string | null
+          request_fingerprint?: string | null
           shipping_address?: string
           status?: Database["public"]["Enums"]["order_status"]
           subtotal?: number
@@ -958,6 +961,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      _place_order_impl: {
+        Args: { _customer: Json; _idempotency_key: string; _items: Json }
+        Returns: Json
+      }
       _price_cart: {
         Args: { _governorate: string; _items: Json; _lock: boolean }
         Returns: Json

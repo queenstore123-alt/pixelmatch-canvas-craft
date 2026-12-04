@@ -20,6 +20,7 @@ interface ShopStateValue {
   cartSubtotal: number;
   addToCart: (item: CartItem) => void;
   updateQuantity: (lineKey: string, quantity: number) => void;
+  clearCart: () => void;
   removeFromCart: (lineKey: string) => void;
   toggleWishlist: (item: WishlistItem) => boolean;
   isInWishlist: (productId: string) => boolean;
@@ -126,6 +127,7 @@ export function ShopStateProvider({ children }: { children: ReactNode }) {
       cartSubtotal: cartSubtotal(cart),
       addToCart,
       updateQuantity,
+      clearCart: () => setCart([]),
       removeFromCart,
       toggleWishlist,
       isInWishlist: (id) => wishlist.some((w) => w.productId === id),

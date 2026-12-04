@@ -2,7 +2,6 @@ import { Heart, MessageCircle, ShieldCheck, ShoppingBag, Star } from "lucide-rea
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { BackendNotice } from "@/components/common/BackendNotice";
 import { EmptyState } from "@/components/common/EmptyState";
 import { Button } from "@/components/ui/button";
 import { brandName } from "@/config/catalog";
@@ -23,28 +22,33 @@ import { ReviewForm } from "./ReviewForm";
 export function ProductDetails({ product, reviews }: { product: Product; reviews: Review[] }) {
   const { t, locale } = useI18n();
   const description = (locale === "ar" ? product.descriptionAr : null) || product.description;
-  const { storage: fmtStorage } = useFormatters();
+  const { storage: fmtStorage, price: fmtPrice } = useFormatters();
   const { addToCart, toggleWishlist, isInWishlist } = useShopState();
-  const [storage, setStorage] = useState<number | null>(product.storageOptions[0] ?? null);
-  const [color, setColor] = useState<ColorKey | null>(product.colorOptions[0] ?? null);
+  const [storage, setStorage] = useState<number | null>(product.variants?.[0]?.storageGb ?? product.storageOptions[0] ?? null);
+  const [color, setColor] = useState<ColorKey | null>(product.variants?.[0]?.color ?? product.colorOptions[0] ?? null);
   const [quantity, setQuantity] = useState(1);
 
-  const inStock = product.stock > 0;
+  const variant = product.variants?.find(v => v.storageGb === storage && v.color === color);
+  const stock = variant?.stock ?? 0;
+  const unitPrice = variant?.price ?? product.price;
+  const inStock = stock > 0;
   const saved = isInWishlist(product.id);
   const storeInfo = useStoreInfo();
-  const wa = whatsappLink(storeInfo.whatsappNumber, t.product.whatsappMessage(product.name));
+  const wa = whatsappLink(storeInfo.whatsappNumber, t.commerce.product.whatsappMessage(product.name, storage ? fmtStorage(storage) : null, color ? t.colors[color] : null, fmtPrice(unitPrice)));
 
   const onAdd = () => {
+    if (!variant || stock < quantity) return;
     addToCart({
+      variantId: variant.id,
       productId: product.id,
       slug: product.slug,
       name: product.name,
       image: product.images[0]?.url ?? null,
-      unitPrice: product.price,
+      unitPrice,
       quantity,
       storageGb: storage,
       color,
-      maxQuantity: product.stock,
+      maxQuantity: Math.min(10, stock),
     });
     toast.success(t.product.addedToCart);
   };
@@ -67,7 +71,7 @@ export function ProductDetails({ product, reviews }: { product: Product; reviews
 
         <div className="animate-fade-up space-y-7">
           <div className="space-y-3">
-            <p className="eyebrow">{brandName(product.brandSlug)}</p>
+            <p className="eyebrow">{product.brandName ?? brandName(product.brandSlug)}</p>
             <h1 className="text-4xl leading-tight md:text-5xl">{product.name}</h1>
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="rounded-full bg-secondary px-3 py-1 font-semibold">
@@ -75,19 +79,19 @@ export function ProductDetails({ product, reviews }: { product: Product; reviews
               </span>
               <span className={cn("flex items-center gap-1.5 font-medium", inStock ? "text-success" : "text-destructive")}>
                 <span className={cn("h-2 w-2 rounded-full", inStock ? "bg-success" : "bg-destructive")} />
-                {!inStock ? t.product.outOfStock : product.stock <= 3 ? t.product.lowStock(product.stock) : t.product.inStock}
+                {!inStock ? t.product.outOfStock : stock <= 3 ? t.product.lowStock(stock) : t.product.inStock}
               </span>
             </div>
           </div>
 
-          <PriceTag price={product.price} oldPrice={product.oldPrice} size="lg" />
+          <PriceTag price={unitPrice} oldPrice={product.oldPrice} size="lg" />
 
           {product.storageOptions.length > 0 && (
             <fieldset>
               <legend className="mb-3 text-sm font-semibold">{t.product.storage}</legend>
               <div className="flex flex-wrap gap-2">
                 {product.storageOptions.map((gb) => (
-                  <button
+                  <Button variant="outline"
                     key={gb}
                     type="button"
                     onClick={() => setStorage(gb)}
@@ -98,7 +102,7 @@ export function ProductDetails({ product, reviews }: { product: Product; reviews
                     )}
                   >
                     {fmtStorage(gb)}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </fieldset>
@@ -112,7 +116,7 @@ export function ProductDetails({ product, reviews }: { product: Product; reviews
               </legend>
               <div className="flex flex-wrap gap-2.5">
                 {product.colorOptions.map((c) => (
-                  <button
+                  <Button variant="outline"
                     key={c}
                     type="button"
                     onClick={() => setColor(c)}
@@ -124,7 +128,7 @@ export function ProductDetails({ product, reviews }: { product: Product; reviews
                     )}
                   >
                     <ColorSwatch color={c} className="h-7 w-7" />
-                  </button>
+                  </Button>
                 ))}
               </div>
             </fieldset>
@@ -132,7 +136,7 @@ export function ProductDetails({ product, reviews }: { product: Product; reviews
 
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-3">
-              <QuantitySelector value={quantity} max={Math.max(1, product.stock)} onChange={setQuantity} label={t.product.quantity} />
+              <QuantitySelector value={quantity} max={Math.max(1, Math.min(10, stock))} onChange={setQuantity} label={t.product.quantity} />
               <Button size="lg" className="flex-1" onClick={onAdd} disabled={!inStock}>
                 <ShoppingBag /> {t.product.addToCart}
               </Button>
@@ -151,7 +155,7 @@ export function ProductDetails({ product, reviews }: { product: Product; reviews
                 <MessageCircle /> {t.product.whatsappInquiry}
               </Button>
             )}
-            <BackendNotice message={t.backend.orders} />
+            {!variant && <p className="text-sm text-destructive">{t.commerce.product.comboUnavailable}</p>}
           </div>
 
           {description && (
@@ -164,8 +168,11 @@ export function ProductDetails({ product, reviews }: { product: Product; reviews
           <div className="border-t pt-6">
             <h2 className="mb-4 font-sans text-sm font-bold uppercase tracking-[0.15em]">{t.product.specs}</h2>
             <dl className="divide-y rounded-2xl border bg-card">
-              <SpecRow label={t.product.brand} value={brandName(product.brandSlug)} />
+              <SpecRow label={t.product.brand} value={product.brandName ?? brandName(product.brandSlug)} />
               <SpecRow label={t.product.condition} value={t.product.conditions[product.condition]} />
+              {variant?.sku && <SpecRow label={t.commerce.product.sku} value={variant.sku} />}
+              {product.deviceDetails?.battery != null && <SpecRow label={t.commerce.product.battery} value={`${product.deviceDetails.battery}%`} />}
+              {([ [t.commerce.product.cosmetic, locale === "ar" ? product.deviceDetails?.cosmeticAr ?? product.deviceDetails?.cosmetic : product.deviceDetails?.cosmetic], [t.commerce.product.accessories, locale === "ar" ? product.deviceDetails?.accessoriesAr ?? product.deviceDetails?.accessories : product.deviceDetails?.accessories], [t.commerce.product.warranty, locale === "ar" ? product.deviceDetails?.warrantyAr ?? product.deviceDetails?.warranty : product.deviceDetails?.warranty] ]).map(([label,value]) => label && value ? <SpecRow key={label} label={label} value={value} /> : null)}
               {product.specs.map((s) => (
                 <SpecRow key={s.label} label={s.label} value={s.value} />
               ))}

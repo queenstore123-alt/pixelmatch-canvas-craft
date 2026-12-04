@@ -1,6 +1,8 @@
+import { commerceFr, type CommerceDict } from "./commerce.fr";
 import type { CategorySlug, ColorKey, ProductCondition } from "@/types/product";
 
 export interface Dictionary {
+  commerce: CommerceDict;
   langName: string;
   common: {
     currency: string;
@@ -310,6 +312,7 @@ export interface Dictionary {
 }
 
 export const fr: Dictionary = {
+  commerce: commerceFr,
   langName: "Français",
   common: {
     currency: "DT",

@@ -12,6 +12,7 @@ export interface ProductRow {
   description_fr: string | null;
   description_ar: string | null;
   specs: unknown;
+  cosmetic_condition_fr?: string | null; cosmetic_condition_ar?: string | null; battery_health?: number | null; accessories_fr?: string | null; accessories_ar?: string | null; warranty_fr?: string | null; warranty_ar?: string | null;
   is_featured: boolean;
   is_new_arrival: boolean;
   is_best_seller: boolean;
@@ -19,9 +20,9 @@ export interface ProductRow {
   sales_count: number;
   published_at: string | null;
   created_at: string;
-  brand: { slug: string } | null;
+  brand: { slug: string; name?: string } | null;
   category: { slug: string } | null;
-  variants: { storage_gb: number | null; color: string | null; stock: number; is_active: boolean }[] | null;
+  variants: { id?: string; price?: number | null; sku?: string | null; storage_gb: number | null; color: string | null; stock: number; is_active: boolean }[] | null;
   images: { storage_path: string | null; url: string; alt_fr: string | null; sort_order: number }[] | null;
 }
 
@@ -70,6 +71,9 @@ export function mapProductRow(row: ProductRow, imageUrls: Record<string, string>
   const category = row.category?.slug as CategorySlug | undefined;
 
   return {
+    brandName: row.brand?.name ?? row.brand?.slug ?? "",
+    variants: variants.flatMap(v => v.id ? [{ id: v.id, storageGb: v.storage_gb, color: v.color as ColorKey | null, price: Number(v.price ?? row.price), stock: v.stock, sku: v.sku ?? null }] : []),
+    deviceDetails: { cosmetic: row.cosmetic_condition_fr ?? null, cosmeticAr: row.cosmetic_condition_ar ?? null, battery: row.battery_health ?? null, accessories: row.accessories_fr ?? null, accessoriesAr: row.accessories_ar ?? null, warranty: row.warranty_fr ?? null, warrantyAr: row.warranty_ar ?? null },
     id: row.id,
     slug: row.slug,
     name: row.name,
