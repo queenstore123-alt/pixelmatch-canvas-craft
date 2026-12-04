@@ -71,6 +71,13 @@
       "when": 1796409600000,
       "tag": "0009_seed_tunisian_delivery_zones",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796410000000,
+      "tag": "0010_prevent_negative_inventory",
+      "breakpoints": true
     }
   ]
 }
