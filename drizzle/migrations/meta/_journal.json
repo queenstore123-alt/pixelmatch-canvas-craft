@@ -57,6 +57,13 @@
       "when": 1796408500000,
       "tag": "0007_legacy_catalog_admin_compatibility",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796409000000,
+      "tag": "0008_relax_legacy_required_columns",
+      "breakpoints": true
     }
   ]
 }
