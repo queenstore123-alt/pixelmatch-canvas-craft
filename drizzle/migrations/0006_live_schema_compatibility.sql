@@ -1,7 +1,5 @@
 -- Queen Store: reconcile the legacy live database with the current checkout/admin contract.
 -- Additive and compatibility-focused: legacy address/idempotency fields remain available.
-BEGIN;
-
 -- Delivery configuration used by the current admin settings and quote flow.
 ALTER TABLE public.store_settings
   ADD COLUMN IF NOT EXISTS delivery_enabled boolean NOT NULL DEFAULT false,
@@ -37,6 +35,8 @@ ALTER TABLE public.delivery_settings
 -- Keep the legacy address columns while exposing the names expected by the app.
 ALTER TABLE public.orders
   ADD COLUMN IF NOT EXISTS order_number text,
+  ADD COLUMN IF NOT EXISTS address text,
+  ADD COLUMN IF NOT EXISTS extra_address text,
   ADD COLUMN IF NOT EXISTS payment_method text DEFAULT 'cash_on_delivery',
   ADD COLUMN IF NOT EXISTS shipping_address text,
   ADD COLUMN IF NOT EXISTS address_extra text,
@@ -50,7 +50,7 @@ ALTER TABLE public.orders
 UPDATE public.orders
 SET order_number = COALESCE(
       order_number,
-      'QS-' || to_char(created_at, 'YYMMDD') || '-' || upper(substr(md5(id::text), 1, 6))
+      'QS-' || to_char(COALESCE(created_at, now()), 'YYMMDD') || '-' || upper(substr(md5(id::text), 1, 6))
     ),
     shipping_address = COALESCE(shipping_address, address),
     address_extra = COALESCE(address_extra, extra_address),
@@ -164,7 +164,7 @@ REVOKE ALL ON FUNCTION public.apply_inventory_movement() FROM PUBLIC, anon, auth
 -- Remove the newer UUID-argument overloads from migrations 0003/0004, if this
 -- migration is replayed after a clean install. The live API remains text-based.
 DROP FUNCTION IF EXISTS public.place_order(jsonb, jsonb, uuid);
-DROP FUNCTION IF EXISTS public._place_order_impl(jsonb, uuid, jsonb);
+DROP FUNCTION IF EXISTS public._place_order_impl(jsonb, jsonb, uuid);
 DROP FUNCTION IF EXISTS public.quote_order(jsonb, text);
 DROP FUNCTION IF EXISTS public._price_cart(jsonb, text, boolean);
 
@@ -264,23 +264,26 @@ BEGIN
     IF NULLIF(_governorate, '') IS NOT NULL THEN
       SELECT * INTO v_zone
       FROM public.delivery_settings
-      WHERE is_active IS TRUE
-        AND (
-          _governorate = ANY(COALESCE(governorates, ARRAY[]::text[]))
-          OR governorate = _governorate
-        )
+      WHERE _governorate = ANY(COALESCE(governorates, ARRAY[]::text[]))
+         OR governorate = _governorate
       ORDER BY sort_order, zone_name_fr
       LIMIT 1;
 
       IF FOUND THEN
-        v_fee := v_zone.fee;
-        v_threshold := COALESCE(v_zone.free_shipping_threshold, v_threshold);
-        v_days_min := COALESCE(v_zone.estimated_days_min, v_days_min);
-        v_days_max := COALESCE(v_zone.estimated_days_max, v_days_max);
+        IF v_zone.is_active IS TRUE THEN
+          v_fee := v_zone.fee;
+          v_threshold := COALESCE(v_zone.free_shipping_threshold, v_threshold);
+          v_days_min := COALESCE(v_zone.estimated_days_min, v_days_min);
+          v_days_max := COALESCE(v_zone.estimated_days_max, v_days_max);
+        ELSE
+          v_fee := NULL;
+        END IF;
+      ELSE
+        v_fee := v_settings.default_delivery_fee;
       END IF;
+    ELSE
+      v_fee := v_settings.default_delivery_fee;
     END IF;
-
-    v_fee := COALESCE(v_fee, v_settings.default_delivery_fee);
     IF v_fee IS NOT NULL AND v_threshold IS NOT NULL AND v_subtotal >= v_threshold THEN
       v_fee := 0;
     END IF;
@@ -513,4 +516,3 @@ $$;
 REVOKE ALL ON FUNCTION public.place_order(jsonb, text, jsonb) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.place_order(jsonb, text, jsonb) TO anon, authenticated, service_role;
 
-COMMIT;
