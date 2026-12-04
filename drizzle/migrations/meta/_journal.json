@@ -2,40 +2,11 @@
   "version": "7",
   "dialect": "postgresql",
   "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1794125847322,
-      "tag": "0000_queen_store_core_schema",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1794205101709,
-      "tag": "0001_storage_policies_and_image_paths",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1794370087657,
-      "tag": "0002_tighten_table_privileges",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1796301372261,
-      "tag": "0003_phase3_checkout_delivery_products",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1796373821871,
-      "tag": "0004_serialize_checkout_requests",
-      "breakpoints": true
-    }
+    { "idx": 0, "version": "7", "when": 1794125847322, "tag": "0000_queen_store_core_schema", "breakpoints": true },
+    { "idx": 1, "version": "7", "when": 1794205101709, "tag": "0001_storage_policies_and_image_paths", "breakpoints": true },
+    { "idx": 2, "version": "7", "when": 1794370087657, "tag": "0002_tighten_table_privileges", "breakpoints": true },
+    { "idx": 3, "version": "7", "when": 1796301372261, "tag": "0003_phase3_checkout_delivery_products", "breakpoints": true },
+    { "idx": 4, "version": "7", "when": 1796373821871, "tag": "0004_serialize_checkout_requests", "breakpoints": true },
+    { "idx": 5, "version": "7", "when": 1796400000000, "tag": "0005_security_hardening", "breakpoints": true }
   ]
 }
