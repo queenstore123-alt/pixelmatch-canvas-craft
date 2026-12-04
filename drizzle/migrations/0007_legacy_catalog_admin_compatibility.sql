@@ -27,7 +27,7 @@ SET name_fr=COALESCE(name_fr,name),
     sort_order=COALESCE(sort_order,0),
     is_active=COALESCE(is_active,true),
     updated_at=COALESCE(updated_at,created_at,now());
-DO $
+DO $$
 BEGIN
   IF EXISTS (
     SELECT 1 FROM information_schema.columns
@@ -35,7 +35,7 @@ BEGIN
   ) THEN
     ALTER TABLE public.categories ALTER COLUMN name DROP NOT NULL;
   END IF;
-END $;
+END $$;
 ALTER TABLE public.categories
   ALTER COLUMN name_fr SET NOT NULL,
   ALTER COLUMN name_ar SET NOT NULL,
@@ -80,7 +80,7 @@ SET discount_type=COALESCE(discount_type,type),
     used_count=COALESCE(used_count,0),
     is_active=COALESCE(is_active,true),
     updated_at=COALESCE(updated_at,created_at,now());
-DO $
+DO $$
 BEGIN
   IF EXISTS (
     SELECT 1 FROM information_schema.columns
@@ -88,7 +88,7 @@ BEGIN
   ) THEN
     ALTER TABLE public.discount_codes ALTER COLUMN type DROP NOT NULL;
   END IF;
-END $;
+END $$;
 ALTER TABLE public.discount_codes
   ALTER COLUMN discount_type SET NOT NULL,
   ALTER COLUMN used_count SET DEFAULT 0,
