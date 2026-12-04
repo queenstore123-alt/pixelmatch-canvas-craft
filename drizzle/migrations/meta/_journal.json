@@ -64,6 +64,13 @@
       "when": 1796409000000,
       "tag": "0008_relax_legacy_required_columns",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796409600000,
+      "tag": "0009_seed_tunisian_delivery_zones",
+      "breakpoints": true
     }
   ]
 }
