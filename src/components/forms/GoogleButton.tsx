@@ -2,24 +2,24 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
-import { lovable } from "@/integrations/lovable";
+import { supabase } from "@/integrations/supabase/client";
 
-/** Google sign-in (Google's light theme, multicolor mark). */
+/** Google sign-in through Supabase Auth (no third-party auth broker). */
 export function GoogleButton({ onError }: { onError: (message: string) => void }) {
   const { t } = useI18n();
   const [busy, setBusy] = useState(false);
 
   const onClick = async () => {
     setBusy(true);
-    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
-    if (result.error) {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: window.location.origin },
+    });
+    if (error) {
       setBusy(false);
       onError(t.auth.errors.generic);
-      return;
     }
-    if (result.redirected) return;
-    setBusy(false);
-    window.location.assign("/compte");
+    // Supabase redirects the browser when OAuth starts successfully.
   };
 
   return (
