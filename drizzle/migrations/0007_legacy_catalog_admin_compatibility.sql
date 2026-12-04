@@ -88,6 +88,7 @@ ALTER TABLE public.homepage_sections
   ADD COLUMN IF NOT EXISTS subtitle_fr text,
   ADD COLUMN IF NOT EXISTS title_ar text,
   ADD COLUMN IF NOT EXISTS title_fr text,
+  ADD COLUMN IF NOT EXISTS created_at timestamptz NOT NULL DEFAULT now(),
   ADD COLUMN IF NOT EXISTS updated_at timestamptz NOT NULL DEFAULT now();
 UPDATE public.homepage_sections
 SET config=CASE WHEN config IS NULL OR config='{}'::jsonb THEN COALESCE(content,'{}'::jsonb) ELSE config END,
