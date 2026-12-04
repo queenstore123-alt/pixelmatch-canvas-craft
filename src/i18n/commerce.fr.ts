@@ -87,7 +87,7 @@ export const commerceFr = {
     moved: "Ajouté au panier",
   },
   admin: {
-    nav: { overview: "Vue d'ensemble", products: "Produits", orders: "Commandes", categories: "Catégories", brands: "Marques", settings: "Réglages" },
+    nav: { overview: "Vue d'ensemble", products: "Produits", orders: "Commandes", categories: "Catégories", messages: "Messages", brands: "Marques", settings: "Réglages" },
     saved: "Enregistré.",
     saveError: "L'enregistrement a échoué. Vérifiez les champs.",
     save: "Enregistrer",
@@ -168,6 +168,7 @@ export const commerceFr = {
       safeFlow: "Le suivi disponible suit les étapes de préparation et de livraison. L'annulation et le remboursement restent désactivés tant que la remise en stock n'est pas automatisée.",
     },
     categories: { title: "Catégories", empty: "Aucune catégorie pour l'instant.", nameFr: "Nom (français)", nameAr: "Nom (arabe)", slug: "Identifiant URL", descriptionFr: "Description (français)", descriptionAr: "Description (arabe)", active: "Visible", add: "Ajouter une catégorie", edit: "Modifier la catégorie" },
+    messages: { title: "Messages clients", empty: "Aucun message pour l'instant.", status: { new: "Nouveau", read: "Lu", archived: "Archivé" }, markRead: "Marquer comme lu", archive: "Archiver", updated: "Message mis à jour.", updateError: "Impossible de modifier le message." },
     brands: { title: "Marques", name: "Nom de la marque", slug: "Identifiant", active: "Visible", add: "Ajouter la marque" },
     settings: {
       store: "Informations de la boutique",
