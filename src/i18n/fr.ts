@@ -678,7 +678,9 @@ export const fr: Dictionary = {
     notifications: "Notifications",
     noNotifications: "Aucune notification.",
     ordersChart: "Commandes par jour",
-    last14Days: "14 derniers jours · hors commandes annulées",\n    revenueChart: "Valeur des commandes",\n    revenueHint: "Montant brut des commandes non annulées, pas une confirmation des paiements encaissés.",
+    last14Days: "14 derniers jours · hors commandes annulées",
+    revenueChart: "Valeur des commandes",
+    revenueHint: "Montant brut des commandes non annulées, pas une confirmation des paiements encaissés.",
     markRead: "Marquer comme lu",
   },
   contact: {
