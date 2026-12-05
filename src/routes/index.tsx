@@ -62,6 +62,9 @@ function HomePage() {
     const item = section(key);
     return (locale === "ar" ? item?.subtitle_ar : item?.subtitle_fr)?.trim() || undefined;
   };
+  const managedSections = (homepageSections ?? [])
+    .filter((item) => ["hero", "featured", "collections"].includes(item.section_key))
+    .sort((a, b) => a.sort_order - b.sort_order);
 
   const featured = products.filter((p) => p.flags.featured);
   const newArrivals = sortProducts(products.filter((p) => p.flags.newArrival), "newest");
@@ -70,8 +73,26 @@ function HomePage() {
 
   return (
     <>
-      {isVisible("hero") && <Hero titleOverride={sectionTitle("hero", "") || undefined} subtitleOverride={sectionSubtitle("hero")} />}
-      {isVisible("featured") && <ProductShowcase eyebrow={t.home.featured.eyebrow} title={sectionTitle("featured", t.home.featured.title)} products={featured} />}
+      {managedSections.map((item) => {
+        if (!item.is_active) return null;
+        if (item.section_key === "hero") {
+          return <Hero key={item.id} titleOverride={sectionTitle("hero", "") || undefined} subtitleOverride={sectionSubtitle("hero")} />;
+        }
+        if (item.section_key === "featured") {
+          return <ProductShowcase key={item.id} eyebrow={t.home.featured.eyebrow} title={sectionTitle("featured", t.home.featured.title)} products={featured} />;
+        }
+        if (item.section_key === "collections") {
+          return (
+            <section key={item.id} className="container-page py-14 md:py-20">
+              <SectionHeading eyebrow={t.home.categories.eyebrow} title={sectionTitle("collections", t.home.categories.title)} />
+              <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
+                {categorySlugs.map((slug, i) => <CategoryCard key={slug} slug={slug} featured={i === 0} />)}
+              </div>
+            </section>
+          );
+        }
+        return null;
+      })}
       <ProductShowcase eyebrow={t.home.newArrivals.eyebrow} title={t.home.newArrivals.title} products={newArrivals} />
       <OffersBanner products={offers} />
       <ProductShowcase eyebrow={t.home.bestSellers.eyebrow} title={t.home.bestSellers.title} products={bestSellers} />
@@ -94,15 +115,6 @@ function HomePage() {
           ))}
         </div>
       </section>
-
-      {isVisible("collections") && <section className="container-page py-14 md:py-20">
-        <SectionHeading eyebrow={t.home.categories.eyebrow} title={sectionTitle("collections", t.home.categories.title)} />
-        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
-          {categorySlugs.map((c, i) => (
-            <CategoryCard key={c} slug={c} featured={i === 0} />
-          ))}
-        </div>
-      </section>}
 
       <WhyChooseUs />
       <DeliveryInfo />
