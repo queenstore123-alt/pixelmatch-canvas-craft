@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Bell, Mail, Package, ShoppingBag, Users, type LucideIcon } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { useI18n } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { pageMeta } from "@/lib/seo";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/_admin/admin")({
   head: () => ({
@@ -27,6 +28,7 @@ function AdminPage() {
   const { t, locale } = useI18n();
   const a = t.admin;
   const dateLocale = locale === "ar" ? "ar-TN" : "fr-TN";
+  const queryClient = useQueryClient();
 
   const stats = useQuery({
     queryKey: ["admin-stats"],
@@ -92,6 +94,16 @@ function AdminPage() {
       if (error) throw error;
       return data;
     },
+  });
+
+  const markNotificationRead = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("notifications")
+        .update({ read_at: new Date().toISOString() })
+        .eq("id", id).eq("audience", "admin");
+      if (error) throw error;
+    },
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["admin-notifications"] }),
   });
 
   const tiles: { icon: LucideIcon; label: string; value: number | undefined }[] = [
@@ -180,7 +192,7 @@ function AdminPage() {
                 {notifications.data.map((n) => (
                   <li key={n.id} className="py-3 text-sm">
                     <p className="font-semibold">{n.title}</p>
-                    {n.body && <p className="mt-1 line-clamp-2 text-muted-foreground">{n.body}</p>}
+                    {n.body && <p className="mt-1 line-clamp-2 text-muted-foreground">{n.body}</p>}{!n.read_at && <div className="mt-2"><Button size="sm" variant="outline" disabled={markNotificationRead.isPending} onClick={() => markNotificationRead.mutate(n.id)}>{a.markRead}</Button></div>}
                   </li>
                 ))}
               </ul>
