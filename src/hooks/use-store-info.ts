@@ -10,7 +10,7 @@ export function useStoreInfo(): StoreInfo {
   const { data } = useQuery(storeSettingsQuery());
   if (!data) return fallback;
   return {
-    name: fallback.name,
+    name: data.storeName || fallback.name,
     whatsappNumber: data.whatsappNumber ?? fallback.whatsappNumber,
     phone: data.phone ?? fallback.phone,
     email: data.email ?? fallback.email,
