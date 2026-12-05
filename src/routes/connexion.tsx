@@ -2,8 +2,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 
 import { AuthCard, FormAlert, FormField } from "@/components/forms/AuthCard";
-import { GoogleButton, OrDivider } from "@/components/forms/GoogleButton";
-import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { useI18n } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
@@ -35,7 +33,6 @@ function LoginPage() {
     if (loading || !user) return;
     let cancelled = false;
     const goToAccount = async () => {
-      // Keep an explicit, safe return URL; otherwise send administrators to the dashboard.
       if (redirect) {
         if (!cancelled) await navigate({ to: destination, replace: true });
         return;
@@ -64,7 +61,6 @@ function LoginPage() {
       setFormError(authErrorMessage(error, t));
       return;
     }
-    // Role is checked in Supabase, never inferred from an email or client-side flag.
     const { data: isAdmin, error: roleError } = await supabase.rpc("is_admin");
     setBusy(false);
     if (roleError) {
@@ -90,8 +86,6 @@ function LoginPage() {
         </>
       }
     >
-      <GoogleButton onError={setFormError} />
-      <OrDivider />
       <form className="space-y-4" onSubmit={onSubmit} noValidate>
         {formError && <FormAlert tone="error">{formError}</FormAlert>}
         <FormField
