@@ -671,14 +671,14 @@ export const fr: Dictionary = {
   admin: {
     title: "Espace administrateur",
     subtitle: "Vue d'ensemble de la boutique.",
-    note: "La gestion complète des produits, commandes et réglages arrive dans la prochaine étape.",
+    note: "Les outils d’administration sont accessibles depuis le menu : catalogue, commandes, stock et réglages.",
     stats: { products: "Produits", orders: "Commandes", customers: "Clients", messages: "Messages" },
     recentMessages: "Derniers messages",
     noMessages: "Aucun message reçu pour l'instant.",
     notifications: "Notifications",
     noNotifications: "Aucune notification.",
     ordersChart: "Commandes par jour",
-    last14Days: "14 derniers jours · hors commandes annulées",
+    last14Days: "14 derniers jours · hors commandes annulées",\n    revenueChart: "Valeur des commandes",\n    revenueHint: "Montant brut des commandes non annulées, pas une confirmation des paiements encaissés.",
     markRead: "Marquer comme lu",
   },
   contact: {
