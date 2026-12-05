@@ -678,7 +678,8 @@ export const fr: Dictionary = {
     notifications: "Notifications",
     noNotifications: "Aucune notification.",
     ordersChart: "Commandes par jour",
-    last14Days: "14 derniers jours · hors commandes annulées",\n    markRead: "Marquer comme lu",
+    last14Days: "14 derniers jours · hors commandes annulées",
+    markRead: "Marquer comme lu",
   },
   contact: {
     eyebrow: "Contact",
