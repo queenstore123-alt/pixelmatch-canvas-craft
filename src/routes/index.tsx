@@ -75,7 +75,7 @@ function HomePage() {
       {managedSections.map((item) => {
         if (!item.is_active) return null;
         if (item.section_key === "hero") {
-          return <Hero key={item.id} titleOverride={sectionTitle("hero", "") || undefined} subtitleOverride={sectionSubtitle("hero")} />;
+          return <Hero key={item.id} titleOverride={sectionTitle("hero", "") || undefined} subtitleOverride={sectionSubtitle("hero")} imageUrl={item.image_url?.trim() || undefined} />;
         }
         if (item.section_key === "featured") {
           return <ProductShowcase key={item.id} eyebrow={t.home.featured.eyebrow} title={sectionTitle("featured", t.home.featured.title)} products={featured} />;
