@@ -16,6 +16,7 @@ import { categorySlugs } from "@/config/catalog";
 import { useI18n } from "@/i18n";
 import { sortProducts } from "@/lib/product-filters";
 import { productsQuery } from "@/services/products";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -40,8 +41,27 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const { data: brands = [] } = useQuery(brandsQuery());
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { data: products } = useSuspenseQuery(productsQuery());
+  const { data: homepageSections } = useQuery({
+    queryKey: ["homepage-sections"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("homepage_sections").select("*").order("sort_order");
+      if (error) throw error;
+      return data ?? [];
+    },
+    staleTime: 60_000,
+  });
+  const section = (key: string) => homepageSections?.find((item) => item.section_key === key);
+  const isVisible = (key: string) => section(key)?.is_active !== false;
+  const sectionTitle = (key: string, fallback: string) => {
+    const item = section(key);
+    return (locale === "ar" ? item?.title_ar : item?.title_fr)?.trim() || fallback;
+  };
+  const sectionSubtitle = (key: string) => {
+    const item = section(key);
+    return (locale === "ar" ? item?.subtitle_ar : item?.subtitle_fr)?.trim() || undefined;
+  };
 
   const featured = products.filter((p) => p.flags.featured);
   const newArrivals = sortProducts(products.filter((p) => p.flags.newArrival), "newest");
@@ -50,8 +70,8 @@ function HomePage() {
 
   return (
     <>
-      <Hero />
-      <ProductShowcase eyebrow={t.home.featured.eyebrow} title={t.home.featured.title} products={featured} />
+      {isVisible("hero") && <Hero titleOverride={sectionTitle("hero", "") || undefined} subtitleOverride={sectionSubtitle("hero")} />}
+      {isVisible("featured") && <ProductShowcase eyebrow={t.home.featured.eyebrow} title={sectionTitle("featured", t.home.featured.title)} products={featured} />}
       <ProductShowcase eyebrow={t.home.newArrivals.eyebrow} title={t.home.newArrivals.title} products={newArrivals} />
       <OffersBanner products={offers} />
       <ProductShowcase eyebrow={t.home.bestSellers.eyebrow} title={t.home.bestSellers.title} products={bestSellers} />
@@ -75,14 +95,14 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="container-page py-14 md:py-20">
-        <SectionHeading eyebrow={t.home.categories.eyebrow} title={t.home.categories.title} />
+      {isVisible("collections") && <section className="container-page py-14 md:py-20">
+        <SectionHeading eyebrow={t.home.categories.eyebrow} title={sectionTitle("collections", t.home.categories.title)} />
         <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
           {categorySlugs.map((c, i) => (
             <CategoryCard key={c} slug={c} featured={i === 0} />
           ))}
         </div>
-      </section>
+      </section>}
 
       <WhyChooseUs />
       <DeliveryInfo />
