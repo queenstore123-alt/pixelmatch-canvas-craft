@@ -43,15 +43,12 @@ function OrdersPage() {
   });
 
   const updateStatus = useMutation({
-    mutationFn: async ({ id, current, next }: { id: string; current: string; next: string }) => {
-      const { data, error } = await supabase
-        .from("orders")
-        .update({ status: next as "confirmed" | "processing" | "shipped" | "delivered" })
-        .eq("id", id)
-        .eq("status", current as "pending" | "confirmed" | "processing" | "shipped")
-        .select("id")
-        .single();
-      if (error || !data) throw error ?? new Error("stale_order_status");
+    mutationFn: async ({ id, next }: { id: string; next: "confirmed" | "processing" | "shipped" | "delivered" | "cancelled" }) => {
+      const { data, error } = await supabase.rpc("admin_update_order_status", {
+        _order_id: id,
+        _next_status: next,
+      });
+      if (error || !data) throw error ?? new Error("order_status_update_failed");
     },
     onSuccess: async () => {
       toast.success(c.updated);
@@ -125,7 +122,7 @@ function OrdersPage() {
                     <Button
                       size="sm"
                       disabled={updateStatus.isPending}
-                      onClick={() => updateStatus.mutate({ id: order.id, current: order.status, next })}
+                      onClick={() => updateStatus.mutate({ id: order.id, next })}
                     >
                       {c.next}: {c.status[next]}
                     </Button>
@@ -133,6 +130,22 @@ function OrdersPage() {
                     <span className="text-sm text-muted-foreground">{c.noNext}</span>
                   )}
                 </div>
+                {(["pending", "confirmed", "processing"] as string[]).includes(order.status) && (
+                  <div className="mt-3 flex justify-end border-t pt-3">
+                    <Button
+                      size="sm"
+                      variant="destructive"
+                      disabled={updateStatus.isPending}
+                      onClick={() => {
+                        if (window.confirm(c.cancelOrder + " — " + order.order_number + " ?")) {
+                          updateStatus.mutate({ id: order.id, next: "cancelled" });
+                        }
+                      }}
+                    >
+                      {c.cancelOrder}
+                    </Button>
+                  </div>
+                )}
               </article>
             );
           })}
