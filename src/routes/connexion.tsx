@@ -32,8 +32,21 @@ function LoginPage() {
   const destination = safeRedirect(redirect);
 
   useEffect(() => {
-    if (!loading && user) void navigate({ to: destination, replace: true });
-  }, [loading, user, destination, navigate]);
+    if (loading || !user) return;
+    let cancelled = false;
+    const goToAccount = async () => {
+      // Keep an explicit, safe return URL; otherwise send administrators to the dashboard.
+      if (redirect) {
+        if (!cancelled) await navigate({ to: destination, replace: true });
+        return;
+      }
+      const { data } = await supabase.rpc("is_admin");
+      if (cancelled) return;
+      await navigate({ to: data === true ? "/admin" : "/compte", replace: true });
+    };
+    void goToAccount();
+    return () => { cancelled = true; };
+  }, [loading, user, redirect, destination, navigate]);
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -46,12 +59,22 @@ function LoginPage() {
 
     setBusy(true);
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    setBusy(false);
     if (error) {
+      setBusy(false);
       setFormError(authErrorMessage(error, t));
       return;
     }
-    await navigate({ to: destination, replace: true });
+    // Role is checked in Supabase, never inferred from an email or client-side flag.
+    const { data: isAdmin, error: roleError } = await supabase.rpc("is_admin");
+    setBusy(false);
+    if (roleError) {
+      setFormError(t.auth.errors.generic);
+      return;
+    }
+    await navigate({
+      to: redirect ? destination : isAdmin === true ? "/admin" : "/compte",
+      replace: true,
+    });
   };
 
   return (
