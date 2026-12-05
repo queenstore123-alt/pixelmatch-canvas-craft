@@ -93,6 +93,7 @@ export const fetchApprovedReviews = createServerFn({ method: "GET" })
   });
 
 export interface PublicStoreSettings {
+  storeName: string;
   whatsappNumber: string | null;
   phone: string | null;
   email: string | null;
@@ -108,13 +109,14 @@ export const fetchStoreSettings = createServerFn({ method: "GET" }).handler(asyn
   const db = await loadDb();
   const { data, error } = await db
     .from("store_settings")
-    .select("whatsapp_number, phone, email, address, opening_hours_fr, opening_hours_ar, instagram_url, facebook_url, tiktok_url")
+    .select("store_name, whatsapp_number, phone, email, address, opening_hours_fr, opening_hours_ar, instagram_url, facebook_url, tiktok_url")
     .maybeSingle();
   if (error || !data) {
     if (error) console.error("Loading store settings failed", error.message);
     return null;
   }
   return {
+    storeName: data.store_name,
     whatsappNumber: data.whatsapp_number,
     phone: data.phone,
     email: data.email,
