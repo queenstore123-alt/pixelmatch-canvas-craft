@@ -5,7 +5,7 @@ import heroPhone from "@/assets/hero-phone.jpg";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
 
-export function Hero() {
+export function Hero({ titleOverride, subtitleOverride }: { titleOverride?: string; subtitleOverride?: string }) {
   const { t } = useI18n();
   const h = t.home.hero;
 
@@ -15,9 +15,9 @@ export function Hero() {
         <div className="relative z-10 animate-fade-up">
           <p className="eyebrow mb-6">{h.eyebrow}</p>
           <h1 className="text-balance text-[2.75rem] leading-[1] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
-            {h.title} <em className="text-accent">{h.titleAccent}</em>
+            {titleOverride ? titleOverride : <>{h.title} <em className="text-accent">{h.titleAccent}</em></>}
           </h1>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">{h.subtitle}</p>
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">{subtitleOverride ?? h.subtitle}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button size="xl" asChild>
               <Link to="/boutique">
