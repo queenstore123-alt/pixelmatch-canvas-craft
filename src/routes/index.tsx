@@ -53,7 +53,6 @@ function HomePage() {
     staleTime: 60_000,
   });
   const section = (key: string) => homepageSections?.find((item) => item.section_key === key);
-  const isVisible = (key: string) => section(key)?.is_active !== false;
   const sectionTitle = (key: string, fallback: string) => {
     const item = section(key);
     return (locale === "ar" ? item?.title_ar : item?.title_fr)?.trim() || fallback;
