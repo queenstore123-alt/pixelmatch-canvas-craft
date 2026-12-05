@@ -21,7 +21,8 @@ function InventoryPage() {
   const c = t.commerce.admin.inventory;
   const qc = useQueryClient();
   const [search, setSearch] = useState("");
-  const [changes, setChanges] = useState<Record<string, string>>({});\n  const [reasons, setReasons] = useState<Record<string, string>>({});
+  const [changes, setChanges] = useState<Record<string, string>>({});
+  const [reasons, setReasons] = useState<Record<string, string>>({});
   const stock = useServerFn(changeStock);
   const variants = useQuery({
     queryKey: ["admin-inventory"],
@@ -56,7 +57,8 @@ function InventoryPage() {
     }
     try {
       await stock({ data: { variant_id: id, quantity, reason: reasons[id]?.trim() || undefined } });
-      setChanges((current) => ({ ...current, [id]: "" }));\n      setReasons((current) => ({ ...current, [id]: "" }));
+      setChanges((current) => ({ ...current, [id]: "" }));
+      setReasons((current) => ({ ...current, [id]: "" }));
       toast.success(c.updated);
       await Promise.all([
         qc.invalidateQueries({ queryKey: ["admin-inventory"] }),
@@ -88,7 +90,8 @@ function InventoryPage() {
                 <td className="p-3 text-muted-foreground">{labelVariant(v)}</td>
                 <td className="p-3"><strong>{v.stock}</strong></td>
                 <td className="p-3"><Input type="number" step="1" value={changes[v.id] ?? ""} onChange={(e) => setChanges((current) => ({ ...current, [v.id]: e.target.value }))} placeholder="+5 / -1" aria-label={c.adjust + " " + (product?.name ?? "")} className="w-28" /></td>
-                <td className="p-3"><Input value={reasons[v.id] ?? ""} onChange={(e) => setReasons((current) => ({ ...current, [v.id]: e.target.value }))} placeholder={c.reason} aria-label={c.reason + " " + (product?.name ?? "")} maxLength={250} className="min-w-40" /></td>\n                <td className="p-3"><Button size="sm" disabled={!changes[v.id] || Number(changes[v.id]) === 0} onClick={() => void apply(v.id)}>{c.apply}</Button></td>
+                <td className="p-3"><Input value={reasons[v.id] ?? ""} onChange={(e) => setReasons((current) => ({ ...current, [v.id]: e.target.value }))} placeholder={c.reason} aria-label={c.reason + " " + (product?.name ?? "")} maxLength={250} className="min-w-40" /></td>
+                <td className="p-3"><Button size="sm" disabled={!changes[v.id] || Number(changes[v.id]) === 0} onClick={() => void apply(v.id)}>{c.apply}</Button></td>
               </tr>;
             })}</tbody>
           </table>
