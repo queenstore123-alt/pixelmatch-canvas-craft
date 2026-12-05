@@ -365,7 +365,7 @@ export const ar: Dictionary = {
     recentMessages: "آخر الرسائل",
     noMessages: "لم تصل أي رسالة بعد.",
     notifications: "الإشعارات",
-    noNotifications: "لا توجد إشعارات.",
+    noNotifications: "لا توجد إشعارات.",\n    ordersChart: "الطلبات حسب اليوم",\n    last14Days: "آخر 14 يومًا · باستثناء الطلبات الملغاة",
   },
   contact: {
     eyebrow: "اتصل بنا",
