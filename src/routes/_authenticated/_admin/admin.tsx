@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Bell, Mail, Package, ShoppingBag, Users, type LucideIcon } from "lucide-react";
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { BackendNotice } from "@/components/common/BackendNotice";
 import { FormAlert } from "@/components/forms/AuthCard";
@@ -50,21 +50,21 @@ function AdminPage() {
       from.setDate(from.getDate() - 13);
       from.setHours(0, 0, 0, 0);
       const { data, error } = await supabase.from("orders")
-        .select("created_at, status")
+        .select("created_at, status, total")
         .gte("created_at", from.toISOString())
         .neq("status", "cancelled")
         .order("created_at", { ascending: true });
       if (error) throw error;
-      const counts = new Map<string, number>();
+      const counts = new Map<string, { orders: number; revenue: number }>();
       for (const order of data ?? []) {
         const day = order.created_at.slice(0, 10);
-        counts.set(day, (counts.get(day) ?? 0) + 1);
+        const current = counts.get(day) ?? { orders: 0, revenue: 0 };\n        current.orders += 1;\n        current.revenue += Number(order.total) || 0;\n        counts.set(day, current);
       }
       return Array.from({ length: 14 }, (_, index) => {
         const date = new Date(from);
         date.setDate(from.getDate() + index);
         const key = date.toISOString().slice(0, 10);
-        return { day: date.toLocaleDateString(dateLocale, { day: "2-digit", month: "2-digit" }), orders: counts.get(key) ?? 0 };
+        const totals = counts.get(key) ?? { orders: 0, revenue: 0 };\n        return { day: date.toLocaleDateString(dateLocale, { day: "2-digit", month: "2-digit" }), orders: totals.orders, revenue: Math.round(totals.revenue * 1000) / 1000 };
       });
     },
   });
@@ -147,6 +147,27 @@ function AdminPage() {
               </ResponsiveContainer>
             </div>
           )}
+        </section>
+
+        <section className="rounded-3xl border bg-card p-6">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+            <h2 className="text-2xl">{a.revenueChart}</h2>
+            <p className="text-xs text-muted-foreground">{a.last14Days}</p>
+          </div>
+          {dailyOrders.isError ? <FormAlert tone="error">{t.account.loadError}</FormAlert> : dailyOrders.isLoading ? <p className="text-sm text-muted-foreground">{t.account.loading}</p> : (
+            <div className="h-[240px] w-full" role="img" aria-label={a.revenueChart}>
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={dailyOrders.data ?? []} margin={{ top: 8, right: 12, left: -20, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="day" tick={{ fontSize: 11 }} />
+                  <YAxis tick={{ fontSize: 11 }} />
+                  <Tooltip formatter={(value) => [`${Number(value).toFixed(3)} DT`, a.revenueChart]} />
+                  <Line type="monotone" dataKey="revenue" name={a.revenueChart} strokeWidth={2} dot={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+          <p className="mt-3 text-xs text-muted-foreground">{a.revenueHint}</p>
         </section>
 
         <div className="grid gap-8 lg:grid-cols-2">
