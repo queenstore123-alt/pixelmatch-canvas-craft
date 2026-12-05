@@ -5,7 +5,7 @@ import heroPhone from "@/assets/hero-phone.jpg";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
 
-export function Hero({ titleOverride, subtitleOverride }: { titleOverride?: string; subtitleOverride?: string }) {
+export function Hero({ titleOverride, subtitleOverride, imageUrl }: { titleOverride?: string; subtitleOverride?: string; imageUrl?: string }) {
   const { t } = useI18n();
   const h = t.home.hero;
 
@@ -40,7 +40,7 @@ export function Hero({ titleOverride, subtitleOverride }: { titleOverride?: stri
         <div className="relative animate-fade-in">
           <div className="relative overflow-hidden rounded-[2rem] shadow-lift">
             <img
-              src={heroPhone}
+              src={imageUrl || heroPhone}
               alt="Smartphone premium Queen Store"
               width={1600}
               height={1200}
