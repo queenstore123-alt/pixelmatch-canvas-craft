@@ -87,7 +87,7 @@ export const commerceFr = {
     moved: "Ajouté au panier",
   },
   admin: {
-    nav: { overview: "Vue d'ensemble", products: "Produits", orders: "Commandes", categories: "Catégories", customers: "Clients", reviews: "Avis", messages: "Messages", homepage: "Accueil", brands: "Marques", settings: "Réglages" },
+    nav: { overview: "Vue d'ensemble", products: "Produits", orders: "Commandes", inventory: "Inventaire", categories: "Catégories", customers: "Clients", reviews: "Avis", messages: "Messages", homepage: "Accueil", brands: "Marques", settings: "Réglages" },
     saved: "Enregistré.",
     saveError: "L'enregistrement a échoué. Vérifiez les champs.",
     save: "Enregistrer",
