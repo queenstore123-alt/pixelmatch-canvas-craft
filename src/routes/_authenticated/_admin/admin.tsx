@@ -58,13 +58,17 @@ function AdminPage() {
       const counts = new Map<string, { orders: number; revenue: number }>();
       for (const order of data ?? []) {
         const day = order.created_at.slice(0, 10);
-        const current = counts.get(day) ?? { orders: 0, revenue: 0 };\n        current.orders += 1;\n        current.revenue += Number(order.total) || 0;\n        counts.set(day, current);
+        const current = counts.get(day) ?? { orders: 0, revenue: 0 };
+        current.orders += 1;
+        current.revenue += Number(order.total) || 0;
+        counts.set(day, current);
       }
       return Array.from({ length: 14 }, (_, index) => {
         const date = new Date(from);
         date.setDate(from.getDate() + index);
         const key = date.toISOString().slice(0, 10);
-        const totals = counts.get(key) ?? { orders: 0, revenue: 0 };\n        return { day: date.toLocaleDateString(dateLocale, { day: "2-digit", month: "2-digit" }), orders: totals.orders, revenue: Math.round(totals.revenue * 1000) / 1000 };
+        const totals = counts.get(key) ?? { orders: 0, revenue: 0 };
+        return { day: date.toLocaleDateString(dateLocale, { day: "2-digit", month: "2-digit" }), orders: totals.orders, revenue: Math.round(totals.revenue * 1000) / 1000 };
       });
     },
   });
