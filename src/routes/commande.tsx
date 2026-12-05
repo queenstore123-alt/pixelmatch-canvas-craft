@@ -22,8 +22,9 @@ function Checkout(){
  const [values,setValues]=useState<Customer>({name:'',phone:'',email:user?.email??'',governorate:'',city:'',address:'',address_extra:'',notes:''});
  const [errors,setErrors]=useState<Partial<Record<keyof Customer,string>>>({}); const [error,setError]=useState<string|null>(null);const [busy,setBusy]=useState(false);
  const quote=useQuery(quoteQuery(cart,values.governorate));
- const field = (id: keyof Customer, label: string, type = "text", maxLength = 120) => (
-  <FormField
+ const field = (id: keyof Customer, label: string, type = "text", maxLength = 120) => {
+  return (
+   <FormField
     id={id}
     label={label}
     type={type}
@@ -32,8 +33,9 @@ function Checkout(){
     maxLength={maxLength}
     error={errors[id]}
     disabled={busy}
-  />
- );
+   />
+  );
+ };
  const submit=async(e:FormEvent)=>{e.preventDefault();setError(null);const check=customerSchema.safeParse(values);
  if(!check.success){const next:Partial<Record<keyof Customer,string>>={};for(const issue of check.error.issues){const k=issue.path[0] as keyof Customer; const code=k==='name'?'invalid_name':k==='phone'?'invalid_phone':k==='email'?'invalid_email':k==='governorate'?'invalid_governorate':k==='city'?'invalid_city':'invalid_address';next[k]=c.errors[code];}setErrors(next);return;}setErrors({});setBusy(true);
  try{const fingerprint=JSON.stringify({cart:cart.map(i=>[i.variantId,i.quantity]),customer:check.data});let request: {fingerprint:string;key:string}|null=null;try{request=JSON.parse(sessionStorage.getItem('qs-checkout-request')??'null');}catch { /* Start a fresh checkout request when saved data is invalid. */ }const key=request?.fingerprint===fingerprint?request.key:crypto.randomUUID();sessionStorage.setItem('qs-checkout-request',JSON.stringify({fingerprint,key}));const receipt=await placeOrder(cart,check.data,key);sessionStorage.setItem('qs-last-order',JSON.stringify(receipt));sessionStorage.removeItem('qs-checkout-request');clearCart();await qc.invalidateQueries({queryKey:['products']});await qc.invalidateQueries({queryKey:['my-orders']});await navigate({to:'/commande-confirmee'});
