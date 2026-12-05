@@ -21,7 +21,7 @@ function InventoryPage() {
   const c = t.commerce.admin.inventory;
   const qc = useQueryClient();
   const [search, setSearch] = useState("");
-  const [changes, setChanges] = useState<Record<string, string>>({});
+  const [changes, setChanges] = useState<Record<string, string>>({});\n  const [reasons, setReasons] = useState<Record<string, string>>({});
   const stock = useServerFn(changeStock);
   const variants = useQuery({
     queryKey: ["admin-inventory"],
@@ -55,8 +55,8 @@ function InventoryPage() {
       return;
     }
     try {
-      await stock({ data: { variant_id: id, quantity } });
-      setChanges((current) => ({ ...current, [id]: "" }));
+      await stock({ data: { variant_id: id, quantity, reason: reasons[id]?.trim() || undefined } });
+      setChanges((current) => ({ ...current, [id]: "" }));\n      setReasons((current) => ({ ...current, [id]: "" }));
       toast.success(c.updated);
       await Promise.all([
         qc.invalidateQueries({ queryKey: ["admin-inventory"] }),
@@ -79,7 +79,7 @@ function InventoryPage() {
         <div className="overflow-x-auto rounded-2xl border">
           <table className="w-full min-w-[760px] text-sm">
             <thead className="bg-secondary/60"><tr>
-              <th className="p-3 text-start">{c.product}</th><th className="p-3 text-start">{c.variant}</th><th className="p-3 text-start">{c.stock}</th><th className="p-3 text-start">{c.adjust}</th><th className="p-3 text-start">{c.action}</th>
+              <th className="p-3 text-start">{c.product}</th><th className="p-3 text-start">{c.variant}</th><th className="p-3 text-start">{c.stock}</th><th className="p-3 text-start">{c.adjust}</th><th className="p-3 text-start">{c.reason}</th><th className="p-3 text-start">{c.action}</th>
             </tr></thead>
             <tbody>{filtered.map((v) => {
               const product = Array.isArray(v.products) ? v.products[0] : v.products;
@@ -88,7 +88,7 @@ function InventoryPage() {
                 <td className="p-3 text-muted-foreground">{labelVariant(v)}</td>
                 <td className="p-3"><strong>{v.stock}</strong></td>
                 <td className="p-3"><Input type="number" step="1" value={changes[v.id] ?? ""} onChange={(e) => setChanges((current) => ({ ...current, [v.id]: e.target.value }))} placeholder="+5 / -1" aria-label={c.adjust + " " + (product?.name ?? "")} className="w-28" /></td>
-                <td className="p-3"><Button size="sm" disabled={!changes[v.id] || Number(changes[v.id]) === 0} onClick={() => void apply(v.id)}>{c.apply}</Button></td>
+                <td className="p-3"><Input value={reasons[v.id] ?? ""} onChange={(e) => setReasons((current) => ({ ...current, [v.id]: e.target.value }))} placeholder={c.reason} aria-label={c.reason + " " + (product?.name ?? "")} maxLength={250} className="min-w-40" /></td>\n                <td className="p-3"><Button size="sm" disabled={!changes[v.id] || Number(changes[v.id]) === 0} onClick={() => void apply(v.id)}>{c.apply}</Button></td>
               </tr>;
             })}</tbody>
           </table>
