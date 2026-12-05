@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Bell, Mail, Package, ShoppingBag, Users, type LucideIcon } from "lucide-react";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { BackendNotice } from "@/components/common/BackendNotice";
 import { FormAlert } from "@/components/forms/AuthCard";
@@ -37,6 +38,32 @@ function AdminPage() {
         countRows("contact_messages"),
       ]);
       return { products, orders, customers, messages };
+    },
+  });
+
+  const dailyOrders = useQuery({
+    queryKey: ["admin-daily-orders"],
+    queryFn: async () => {
+      const from = new Date();
+      from.setDate(from.getDate() - 13);
+      from.setHours(0, 0, 0, 0);
+      const { data, error } = await supabase.from("orders")
+        .select("created_at, status")
+        .gte("created_at", from.toISOString())
+        .neq("status", "cancelled")
+        .order("created_at", { ascending: true });
+      if (error) throw error;
+      const counts = new Map<string, number>();
+      for (const order of data ?? []) {
+        const day = order.created_at.slice(0, 10);
+        counts.set(day, (counts.get(day) ?? 0) + 1);
+      }
+      return Array.from({ length: 14 }, (_, index) => {
+        const date = new Date(from);
+        date.setDate(from.getDate() + index);
+        const key = date.toISOString().slice(0, 10);
+        return { day: date.toLocaleDateString(dateLocale, { day: "2-digit", month: "2-digit" }), orders: counts.get(key) ?? 0 };
+      });
     },
   });
 
@@ -89,6 +116,26 @@ function AdminPage() {
             </li>
           ))}
         </ul>
+
+        <section className="rounded-3xl border bg-card p-6">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+            <h2 className="text-2xl">{a.ordersChart}</h2>
+            <p className="text-xs text-muted-foreground">{a.last14Days}</p>
+          </div>
+          {dailyOrders.isError ? <FormAlert tone="error">{t.account.loadError}</FormAlert> : dailyOrders.isLoading ? <p className="text-sm text-muted-foreground">{t.account.loading}</p> : (
+            <div className="h-[260px] w-full" role="img" aria-label={a.ordersChart}>
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={dailyOrders.data ?? []} margin={{ top: 8, right: 8, left: -20, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="day" tick={{ fontSize: 11 }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+                  <Tooltip />
+                  <Bar dataKey="orders" name={a.ordersChart} radius={[5, 5, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </section>
 
         <div className="grid gap-8 lg:grid-cols-2">
           <section className="rounded-3xl border bg-card p-6">
