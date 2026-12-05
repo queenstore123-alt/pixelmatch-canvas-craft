@@ -29,6 +29,7 @@ export function SiteFooter() {
     { label: t.contact.phone, value: storeInfo.phone },
     { label: t.contact.email, value: storeInfo.email },
     { label: t.contact.address, value: storeInfo.address },
+    { label: t.contact.hours, value: storeInfo.openingHours },
   ];
 
   return (
