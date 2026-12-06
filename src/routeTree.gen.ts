@@ -15,6 +15,7 @@ import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as BoutiqueRouteImport } from './routes/boutique'
 import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as CommandeRouteImport } from './routes/commande'
+import { Route as CommandeConfirmeeRouteImport } from './routes/commande-confirmee'
 import { Route as ConditionsRouteImport } from './routes/conditions'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ConnexionRouteImport } from './routes/connexion'
@@ -30,6 +31,16 @@ import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authentic
 import { Route as AuthenticatedCompteRouteImport } from './routes/_authenticated/compte'
 import { Route as ProduitSlugRouteImport } from './routes/produit.$slug'
 import { Route as AuthenticatedAdminAdminRouteImport } from './routes/_authenticated/_admin/admin'
+import { Route as AuthenticatedAdminAdminAccueilRouteImport } from './routes/_authenticated/_admin/admin-accueil'
+import { Route as AuthenticatedAdminAdminAvisRouteImport } from './routes/_authenticated/_admin/admin-avis'
+import { Route as AuthenticatedAdminAdminCategoriesRouteImport } from './routes/_authenticated/_admin/admin-categories'
+import { Route as AuthenticatedAdminAdminClientsRouteImport } from './routes/_authenticated/_admin/admin-clients'
+import { Route as AuthenticatedAdminAdminCommandesRouteImport } from './routes/_authenticated/_admin/admin-commandes'
+import { Route as AuthenticatedAdminAdminInventaireRouteImport } from './routes/_authenticated/_admin/admin-inventaire'
+import { Route as AuthenticatedAdminAdminMarquesRouteImport } from './routes/_authenticated/_admin/admin-marques'
+import { Route as AuthenticatedAdminAdminMessagesRouteImport } from './routes/_authenticated/_admin/admin-messages'
+import { Route as AuthenticatedAdminAdminProduitsRouteImport } from './routes/_authenticated/_admin/admin-produits'
+import { Route as AuthenticatedAdminAdminReglagesRouteImport } from './routes/_authenticated/_admin/admin-reglages'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +69,11 @@ const CategoriesRoute = CategoriesRouteImport.update({
 const CommandeRoute = CommandeRouteImport.update({
   id: '/commande',
   path: '/commande',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommandeConfirmeeRoute = CommandeConfirmeeRouteImport.update({
+  id: '/commande-confirmee',
+  path: '/commande-confirmee',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConditionsRoute = ConditionsRouteImport.update({
@@ -134,6 +150,66 @@ const AuthenticatedAdminAdminRoute = AuthenticatedAdminAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
+const AuthenticatedAdminAdminAccueilRoute =
+  AuthenticatedAdminAdminAccueilRouteImport.update({
+    id: '/admin-accueil',
+    path: '/admin-accueil',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminAdminAvisRoute =
+  AuthenticatedAdminAdminAvisRouteImport.update({
+    id: '/admin-avis',
+    path: '/admin-avis',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminAdminCategoriesRoute =
+  AuthenticatedAdminAdminCategoriesRouteImport.update({
+    id: '/admin-categories',
+    path: '/admin-categories',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminAdminClientsRoute =
+  AuthenticatedAdminAdminClientsRouteImport.update({
+    id: '/admin-clients',
+    path: '/admin-clients',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminAdminCommandesRoute =
+  AuthenticatedAdminAdminCommandesRouteImport.update({
+    id: '/admin-commandes',
+    path: '/admin-commandes',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminAdminInventaireRoute =
+  AuthenticatedAdminAdminInventaireRouteImport.update({
+    id: '/admin-inventaire',
+    path: '/admin-inventaire',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminAdminMarquesRoute =
+  AuthenticatedAdminAdminMarquesRouteImport.update({
+    id: '/admin-marques',
+    path: '/admin-marques',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminAdminMessagesRoute =
+  AuthenticatedAdminAdminMessagesRouteImport.update({
+    id: '/admin-messages',
+    path: '/admin-messages',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminAdminProduitsRoute =
+  AuthenticatedAdminAdminProduitsRouteImport.update({
+    id: '/admin-produits',
+    path: '/admin-produits',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminAdminReglagesRoute =
+  AuthenticatedAdminAdminReglagesRouteImport.update({
+    id: '/admin-reglages',
+    path: '/admin-reglages',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -141,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/boutique': typeof BoutiqueRoute
   '/categories': typeof CategoriesRoute
   '/commande': typeof CommandeRoute
+  '/commande-confirmee': typeof CommandeConfirmeeRoute
   '/conditions': typeof ConditionsRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/connexion': typeof ConnexionRoute
@@ -155,6 +232,16 @@ export interface FileRoutesByFullPath {
   '/compte': typeof AuthenticatedCompteRoute
   '/produit/$slug': typeof ProduitSlugRoute
   '/admin': typeof AuthenticatedAdminAdminRoute
+  '/admin-accueil': typeof AuthenticatedAdminAdminAccueilRoute
+  '/admin-avis': typeof AuthenticatedAdminAdminAvisRoute
+  '/admin-categories': typeof AuthenticatedAdminAdminCategoriesRoute
+  '/admin-clients': typeof AuthenticatedAdminAdminClientsRoute
+  '/admin-commandes': typeof AuthenticatedAdminAdminCommandesRoute
+  '/admin-inventaire': typeof AuthenticatedAdminAdminInventaireRoute
+  '/admin-marques': typeof AuthenticatedAdminAdminMarquesRoute
+  '/admin-messages': typeof AuthenticatedAdminAdminMessagesRoute
+  '/admin-produits': typeof AuthenticatedAdminAdminProduitsRoute
+  '/admin-reglages': typeof AuthenticatedAdminAdminReglagesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -162,6 +249,7 @@ export interface FileRoutesByTo {
   '/boutique': typeof BoutiqueRoute
   '/categories': typeof CategoriesRoute
   '/commande': typeof CommandeRoute
+  '/commande-confirmee': typeof CommandeConfirmeeRoute
   '/conditions': typeof ConditionsRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/connexion': typeof ConnexionRoute
@@ -176,6 +264,16 @@ export interface FileRoutesByTo {
   '/compte': typeof AuthenticatedCompteRoute
   '/produit/$slug': typeof ProduitSlugRoute
   '/admin': typeof AuthenticatedAdminAdminRoute
+  '/admin-accueil': typeof AuthenticatedAdminAdminAccueilRoute
+  '/admin-avis': typeof AuthenticatedAdminAdminAvisRoute
+  '/admin-categories': typeof AuthenticatedAdminAdminCategoriesRoute
+  '/admin-clients': typeof AuthenticatedAdminAdminClientsRoute
+  '/admin-commandes': typeof AuthenticatedAdminAdminCommandesRoute
+  '/admin-inventaire': typeof AuthenticatedAdminAdminInventaireRoute
+  '/admin-marques': typeof AuthenticatedAdminAdminMarquesRoute
+  '/admin-messages': typeof AuthenticatedAdminAdminMessagesRoute
+  '/admin-produits': typeof AuthenticatedAdminAdminProduitsRoute
+  '/admin-reglages': typeof AuthenticatedAdminAdminReglagesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -185,6 +283,7 @@ export interface FileRoutesById {
   '/boutique': typeof BoutiqueRoute
   '/categories': typeof CategoriesRoute
   '/commande': typeof CommandeRoute
+  '/commande-confirmee': typeof CommandeConfirmeeRoute
   '/conditions': typeof ConditionsRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/connexion': typeof ConnexionRoute
@@ -200,6 +299,16 @@ export interface FileRoutesById {
   '/_authenticated/compte': typeof AuthenticatedCompteRoute
   '/produit/$slug': typeof ProduitSlugRoute
   '/_authenticated/_admin/admin': typeof AuthenticatedAdminAdminRoute
+  '/_authenticated/_admin/admin-accueil': typeof AuthenticatedAdminAdminAccueilRoute
+  '/_authenticated/_admin/admin-avis': typeof AuthenticatedAdminAdminAvisRoute
+  '/_authenticated/_admin/admin-categories': typeof AuthenticatedAdminAdminCategoriesRoute
+  '/_authenticated/_admin/admin-clients': typeof AuthenticatedAdminAdminClientsRoute
+  '/_authenticated/_admin/admin-commandes': typeof AuthenticatedAdminAdminCommandesRoute
+  '/_authenticated/_admin/admin-inventaire': typeof AuthenticatedAdminAdminInventaireRoute
+  '/_authenticated/_admin/admin-marques': typeof AuthenticatedAdminAdminMarquesRoute
+  '/_authenticated/_admin/admin-messages': typeof AuthenticatedAdminAdminMessagesRoute
+  '/_authenticated/_admin/admin-produits': typeof AuthenticatedAdminAdminProduitsRoute
+  '/_authenticated/_admin/admin-reglages': typeof AuthenticatedAdminAdminReglagesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -209,6 +318,7 @@ export interface FileRouteTypes {
     | '/boutique'
     | '/categories'
     | '/commande'
+    | '/commande-confirmee'
     | '/conditions'
     | '/confidentialite'
     | '/connexion'
@@ -223,6 +333,16 @@ export interface FileRouteTypes {
     | '/compte'
     | '/produit/$slug'
     | '/admin'
+    | '/admin-accueil'
+    | '/admin-avis'
+    | '/admin-categories'
+    | '/admin-clients'
+    | '/admin-commandes'
+    | '/admin-inventaire'
+    | '/admin-marques'
+    | '/admin-messages'
+    | '/admin-produits'
+    | '/admin-reglages'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -230,6 +350,7 @@ export interface FileRouteTypes {
     | '/boutique'
     | '/categories'
     | '/commande'
+    | '/commande-confirmee'
     | '/conditions'
     | '/confidentialite'
     | '/connexion'
@@ -244,6 +365,16 @@ export interface FileRouteTypes {
     | '/compte'
     | '/produit/$slug'
     | '/admin'
+    | '/admin-accueil'
+    | '/admin-avis'
+    | '/admin-categories'
+    | '/admin-clients'
+    | '/admin-commandes'
+    | '/admin-inventaire'
+    | '/admin-marques'
+    | '/admin-messages'
+    | '/admin-produits'
+    | '/admin-reglages'
   id:
     | '__root__'
     | '/'
@@ -252,6 +383,7 @@ export interface FileRouteTypes {
     | '/boutique'
     | '/categories'
     | '/commande'
+    | '/commande-confirmee'
     | '/conditions'
     | '/confidentialite'
     | '/connexion'
@@ -267,6 +399,16 @@ export interface FileRouteTypes {
     | '/_authenticated/compte'
     | '/produit/$slug'
     | '/_authenticated/_admin/admin'
+    | '/_authenticated/_admin/admin-accueil'
+    | '/_authenticated/_admin/admin-avis'
+    | '/_authenticated/_admin/admin-categories'
+    | '/_authenticated/_admin/admin-clients'
+    | '/_authenticated/_admin/admin-commandes'
+    | '/_authenticated/_admin/admin-inventaire'
+    | '/_authenticated/_admin/admin-marques'
+    | '/_authenticated/_admin/admin-messages'
+    | '/_authenticated/_admin/admin-produits'
+    | '/_authenticated/_admin/admin-reglages'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -276,6 +418,7 @@ export interface RootRouteChildren {
   BoutiqueRoute: typeof BoutiqueRoute
   CategoriesRoute: typeof CategoriesRoute
   CommandeRoute: typeof CommandeRoute
+  CommandeConfirmeeRoute: typeof CommandeConfirmeeRoute
   ConditionsRoute: typeof ConditionsRoute
   ConfidentialiteRoute: typeof ConfidentialiteRoute
   ConnexionRoute: typeof ConnexionRoute
@@ -332,6 +475,13 @@ declare module '@tanstack/react-router' {
       path: '/commande'
       fullPath: '/commande'
       preLoaderRoute: typeof CommandeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/commande-confirmee': {
+      id: '/commande-confirmee'
+      path: '/commande-confirmee'
+      fullPath: '/commande-confirmee'
+      preLoaderRoute: typeof CommandeConfirmeeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/conditions': {
@@ -439,16 +589,109 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAdminRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/_admin/admin-accueil': {
+      id: '/_authenticated/_admin/admin-accueil'
+      path: '/admin-accueil'
+      fullPath: '/admin-accueil'
+      preLoaderRoute: typeof AuthenticatedAdminAdminAccueilRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/_admin/admin-avis': {
+      id: '/_authenticated/_admin/admin-avis'
+      path: '/admin-avis'
+      fullPath: '/admin-avis'
+      preLoaderRoute: typeof AuthenticatedAdminAdminAvisRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/_admin/admin-categories': {
+      id: '/_authenticated/_admin/admin-categories'
+      path: '/admin-categories'
+      fullPath: '/admin-categories'
+      preLoaderRoute: typeof AuthenticatedAdminAdminCategoriesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/_admin/admin-clients': {
+      id: '/_authenticated/_admin/admin-clients'
+      path: '/admin-clients'
+      fullPath: '/admin-clients'
+      preLoaderRoute: typeof AuthenticatedAdminAdminClientsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/_admin/admin-commandes': {
+      id: '/_authenticated/_admin/admin-commandes'
+      path: '/admin-commandes'
+      fullPath: '/admin-commandes'
+      preLoaderRoute: typeof AuthenticatedAdminAdminCommandesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/_admin/admin-inventaire': {
+      id: '/_authenticated/_admin/admin-inventaire'
+      path: '/admin-inventaire'
+      fullPath: '/admin-inventaire'
+      preLoaderRoute: typeof AuthenticatedAdminAdminInventaireRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/_admin/admin-marques': {
+      id: '/_authenticated/_admin/admin-marques'
+      path: '/admin-marques'
+      fullPath: '/admin-marques'
+      preLoaderRoute: typeof AuthenticatedAdminAdminMarquesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/_admin/admin-messages': {
+      id: '/_authenticated/_admin/admin-messages'
+      path: '/admin-messages'
+      fullPath: '/admin-messages'
+      preLoaderRoute: typeof AuthenticatedAdminAdminMessagesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/_admin/admin-produits': {
+      id: '/_authenticated/_admin/admin-produits'
+      path: '/admin-produits'
+      fullPath: '/admin-produits'
+      preLoaderRoute: typeof AuthenticatedAdminAdminProduitsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/_admin/admin-reglages': {
+      id: '/_authenticated/_admin/admin-reglages'
+      path: '/admin-reglages'
+      fullPath: '/admin-reglages'
+      preLoaderRoute: typeof AuthenticatedAdminAdminReglagesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
   }
 }
 
 interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminAdminRoute: typeof AuthenticatedAdminAdminRoute
+  AuthenticatedAdminAdminAccueilRoute: typeof AuthenticatedAdminAdminAccueilRoute
+  AuthenticatedAdminAdminAvisRoute: typeof AuthenticatedAdminAdminAvisRoute
+  AuthenticatedAdminAdminCategoriesRoute: typeof AuthenticatedAdminAdminCategoriesRoute
+  AuthenticatedAdminAdminClientsRoute: typeof AuthenticatedAdminAdminClientsRoute
+  AuthenticatedAdminAdminCommandesRoute: typeof AuthenticatedAdminAdminCommandesRoute
+  AuthenticatedAdminAdminInventaireRoute: typeof AuthenticatedAdminAdminInventaireRoute
+  AuthenticatedAdminAdminMarquesRoute: typeof AuthenticatedAdminAdminMarquesRoute
+  AuthenticatedAdminAdminMessagesRoute: typeof AuthenticatedAdminAdminMessagesRoute
+  AuthenticatedAdminAdminProduitsRoute: typeof AuthenticatedAdminAdminProduitsRoute
+  AuthenticatedAdminAdminReglagesRoute: typeof AuthenticatedAdminAdminReglagesRoute
 }
 
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
   {
     AuthenticatedAdminAdminRoute: AuthenticatedAdminAdminRoute,
+    AuthenticatedAdminAdminAccueilRoute: AuthenticatedAdminAdminAccueilRoute,
+    AuthenticatedAdminAdminAvisRoute: AuthenticatedAdminAdminAvisRoute,
+    AuthenticatedAdminAdminCategoriesRoute:
+      AuthenticatedAdminAdminCategoriesRoute,
+    AuthenticatedAdminAdminClientsRoute: AuthenticatedAdminAdminClientsRoute,
+    AuthenticatedAdminAdminCommandesRoute:
+      AuthenticatedAdminAdminCommandesRoute,
+    AuthenticatedAdminAdminInventaireRoute:
+      AuthenticatedAdminAdminInventaireRoute,
+    AuthenticatedAdminAdminMarquesRoute: AuthenticatedAdminAdminMarquesRoute,
+    AuthenticatedAdminAdminMessagesRoute: AuthenticatedAdminAdminMessagesRoute,
+    AuthenticatedAdminAdminProduitsRoute: AuthenticatedAdminAdminProduitsRoute,
+    AuthenticatedAdminAdminReglagesRoute: AuthenticatedAdminAdminReglagesRoute,
   }
 
 const AuthenticatedAdminRouteRouteWithChildren =
@@ -476,6 +719,7 @@ const rootRouteChildren: RootRouteChildren = {
   BoutiqueRoute: BoutiqueRoute,
   CategoriesRoute: CategoriesRoute,
   CommandeRoute: CommandeRoute,
+  CommandeConfirmeeRoute: CommandeConfirmeeRoute,
   ConditionsRoute: ConditionsRoute,
   ConfidentialiteRoute: ConfidentialiteRoute,
   ConnexionRoute: ConnexionRoute,

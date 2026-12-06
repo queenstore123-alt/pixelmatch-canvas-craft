@@ -7,6 +7,7 @@ import { useI18n } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { authErrorMessage, isValidEmail, safeRedirect } from "@/lib/auth-helpers";
 import { pageMeta } from "@/lib/seo";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/connexion")({
   validateSearch: (search: Record<string, unknown>): { redirect?: string } =>

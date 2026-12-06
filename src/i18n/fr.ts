@@ -264,6 +264,11 @@ export interface Dictionary {
     noMessages: string;
     notifications: string;
     noNotifications: string;
+    ordersChart: string;
+    last14Days: string;
+    revenueChart: string;
+    revenueHint: string;
+    markRead: string;
   };
   contact: {
     eyebrow: string;
