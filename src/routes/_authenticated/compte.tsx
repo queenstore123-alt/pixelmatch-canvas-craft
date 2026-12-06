@@ -15,6 +15,8 @@ import { useI18n } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { authErrorMessage, MIN_PASSWORD_LENGTH } from "@/lib/auth-helpers";
 import { pageMeta } from "@/lib/seo";
+import { setFirstPassword } from "@/services/account.functions";
+import { useServerFn } from "@tanstack/react-start";
 
 export const Route = createFileRoute("/_authenticated/compte")({
   head: () => ({
@@ -206,6 +208,57 @@ function ProfileCard({
 }
 
 function PasswordCard() {
+  const { user } = useAuth();
+  const needsFirst =
+    !!user &&
+    !(user.identities ?? []).some((i) => i.provider === "email") &&
+    user.app_metadata?.["password_set"] !== true;
+  return needsFirst ? <FirstPasswordCard /> : <ChangePasswordCard />;
+}
+
+function FirstPasswordCard() {
+  const { t } = useI18n();
+  const setFirst = useServerFn(setFirstPassword);
+  const [next, setNext] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const onSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    if (next.length < MIN_PASSWORD_LENGTH) return setError(t.auth.errors.passwordTooShort);
+    if (next !== confirm) return setError(t.auth.errors.passwordMismatch);
+    setBusy(true);
+    try {
+      await setFirst({ data: { password: next } });
+      await supabase.auth.refreshSession();
+      setNext("");
+      setConfirm("");
+      toast.success(t.account.passwordUpdated);
+    } catch {
+      setError(t.auth.errors.generic);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Card title={t.account.firstPasswordTitle}>
+      <form className="space-y-4" onSubmit={onSubmit} noValidate>
+        <p className="text-sm text-muted-foreground">{t.account.firstPasswordHint}</p>
+        {error && <FormAlert tone="error">{error}</FormAlert>}
+        <FormField id="firstPassword" label={t.account.newPassword} type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} hint={t.auth.passwordHint} />
+        <FormField id="confirmFirstPassword" label={t.auth.confirmPassword} type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
+        <Button type="submit" variant="outline" disabled={busy}>
+          {busy ? t.auth.wait : t.account.save}
+        </Button>
+      </form>
+    </Card>
+  );
+}
+
+function ChangePasswordCard() {
   const { t } = useI18n();
   const { user } = useAuth();
   const [current, setCurrent] = useState("");

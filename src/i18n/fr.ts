@@ -247,6 +247,8 @@ export interface Dictionary {
     orderDate: string;
     orderTotal: string;
     orderStatus: Record<"pending" | "confirmed" | "processing" | "shipped" | "delivered" | "cancelled" | "refunded", string>;
+    firstPasswordTitle: string;
+    firstPasswordHint: string;
     passwordTitle: string;
     currentPassword: string;
     newPassword: string;
@@ -665,6 +667,8 @@ export const fr: Dictionary = {
       cancelled: "Annulée",
       refunded: "Remboursée",
     },
+    firstPasswordTitle: "Définir un mot de passe",
+    firstPasswordHint: "Votre compte n’a pas encore de mot de passe. Choisissez-en un pour vous connecter avec votre e-mail.",
     passwordTitle: "Changer de mot de passe",
     currentPassword: "Mot de passe actuel",
     newPassword: "Nouveau mot de passe",

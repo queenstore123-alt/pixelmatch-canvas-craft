@@ -349,6 +349,8 @@ export const ar: Dictionary = {
       cancelled: "ملغى",
       refunded: "مسترجَع",
     },
+    firstPasswordTitle: "تعيين كلمة مرور",
+    firstPasswordHint: "حسابك لا يملك كلمة مرور بعد. اختر واحدة لتسجيل الدخول ببريدك الإلكتروني.",
     passwordTitle: "تغيير كلمة المرور",
     currentPassword: "كلمة المرور الحالية",
     newPassword: "كلمة المرور الجديدة",
