@@ -8,6 +8,9 @@ import { Button } from "@/components/ui/button";
 import { pageMeta } from "@/lib/seo";
 import { toast } from "sonner";
 
+// Defined in drizzle/migrations/0012; remove this cast once applied and types regenerate.
+type PendingRpc = (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: Error | null }>;
+
 export const Route = createFileRoute("/_authenticated/_admin/admin-commandes")({
   head: () => ({ meta: pageMeta("Commandes — Queen Store", "Suivi des commandes Queen Store.", [{ name: "robots", content: "noindex" }]) }),
   component: OrdersPage,
@@ -44,7 +47,7 @@ function OrdersPage() {
 
   const updateStatus = useMutation({
     mutationFn: async ({ id, next }: { id: string; next: "confirmed" | "processing" | "shipped" | "delivered" | "cancelled" }) => {
-      const { data, error } = await supabase.rpc("admin_update_order_status", {
+      const { data, error } = await (supabase.rpc as unknown as PendingRpc)("admin_update_order_status", {
         _order_id: id,
         _next_status: next,
       });
