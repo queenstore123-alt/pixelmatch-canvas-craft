@@ -5,11 +5,14 @@ import { defineConfig } from "vite";
 import netlify from "@netlify/vite-plugin-tanstack-start";
 import tsConfigPaths from "vite-tsconfig-paths";
 
+// Netlify adapter only on Netlify builds; it breaks the Lovable sandbox dev server.
+const onNetlify = process.env["NETLIFY"] === "true";
+
 export default defineConfig({
   plugins: [
     tsConfigPaths(),
     tanstackStart({ server: { entry: "server" } }),
-    netlify(),
+    ...(onNetlify ? [netlify()] : []),
     viteReact(),
     tailwindcss(),
   ],

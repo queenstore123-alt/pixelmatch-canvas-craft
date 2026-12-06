@@ -58,7 +58,7 @@ function CategoriesPage() {
       description_fr: form.description_fr.trim() || null,
       description_ar: form.description_ar.trim() || null,
       is_active: form.is_active,
-      sort_order: editingId ? undefined : (query.data?.length ?? 0) + 1,
+      ...(editingId ? {} : { sort_order: (query.data?.length ?? 0) + 1 }),
     };
     const result = editingId
       ? await supabase.from("categories").update(payload).eq("id", editingId).select("id").single()

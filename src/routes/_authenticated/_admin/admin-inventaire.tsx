@@ -56,7 +56,7 @@ function InventoryPage() {
       return;
     }
     try {
-      await stock({ data: { variant_id: id, quantity, reason: reasons[id]?.trim() || undefined } });
+      await stock({ data: { variant_id: id, quantity, ...(reasons[id]?.trim() ? { reason: reasons[id]!.trim() } : {}) } });
       setChanges((current) => ({ ...current, [id]: "" }));
       setReasons((current) => ({ ...current, [id]: "" }));
       toast.success(c.updated);

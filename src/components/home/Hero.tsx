@@ -5,7 +5,7 @@ import heroPhone from "@/assets/hero-phone.jpg";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
 
-export function Hero({ titleOverride, subtitleOverride, imageUrl }: { titleOverride?: string; subtitleOverride?: string; imageUrl?: string }) {
+export function Hero({ titleOverride, subtitleOverride, imageUrl }: { titleOverride?: string | undefined; subtitleOverride?: string | undefined; imageUrl?: string | undefined }) {
   const { t } = useI18n();
   const h = t.home.hero;
 
