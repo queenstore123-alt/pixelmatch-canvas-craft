@@ -24,8 +24,15 @@ export function ProductDetails({ product, reviews }: { product: Product; reviews
   const description = (locale === "ar" ? product.descriptionAr : null) || product.description;
   const { storage: fmtStorage, price: fmtPrice } = useFormatters();
   const { addToCart, toggleWishlist, isInWishlist } = useShopState();
-  const [storage, setStorage] = useState<number | null>(product.variants?.[0]?.storageGb ?? product.storageOptions[0] ?? null);
-  const [color, setColor] = useState<ColorKey | null>(product.variants?.[0]?.color ?? product.colorOptions[0] ?? null);
+  // Keep the initial selection tied to one real variant. Null is a valid
+  // variant dimension and must not fall through to another variant's options.
+  const firstVariant = product.variants?.[0];
+  const [storage, setStorage] = useState<number | null>(
+    firstVariant ? firstVariant.storageGb : product.storageOptions[0] ?? null,
+  );
+  const [color, setColor] = useState<ColorKey | null>(
+    firstVariant ? firstVariant.color : product.colorOptions[0] ?? null,
+  );
   const [quantity, setQuantity] = useState(1);
 
   const variant = product.variants?.find(v => v.storageGb === storage && v.color === color);

@@ -4,7 +4,6 @@ import { useState, type ChangeEvent, type FormEvent } from "react";
 
 import { EmptyState } from "@/components/common/EmptyState";
 import { AuthCard, FormAlert, FormField } from "@/components/forms/AuthCard";
-import { GoogleButton, OrDivider } from "@/components/forms/GoogleButton";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
@@ -94,8 +93,6 @@ function RegisterPage() {
         </>
       }
     >
-      <GoogleButton onError={setFormError} />
-      <OrDivider />
       <form className="space-y-4" onSubmit={onSubmit} noValidate>
         {formError && <FormAlert tone="error">{formError}</FormAlert>}
         <FormField id="fullName" label={a.fullName} autoComplete="name" value={values.fullName} onChange={set("fullName")} error={errors.fullName} maxLength={120} />

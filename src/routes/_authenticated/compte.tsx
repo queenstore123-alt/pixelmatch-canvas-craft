@@ -213,24 +213,30 @@ function PasswordCard() {
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // OAuth-only accounts have no email/password identity yet, so they can set
+  // their first password from an authenticated session without a current one.
+  const hasPassword = user?.identities?.some((identity) => identity.provider === "email") ?? false;
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!current) return setError(t.auth.errors.required);
+    if (hasPassword && !current) return setError(t.auth.errors.required);
     if (next.length < MIN_PASSWORD_LENGTH) return setError(t.auth.errors.passwordTooShort);
     if (next !== confirm) return setError(t.auth.errors.passwordMismatch);
     if (!user?.email) return setError(t.auth.errors.generic);
 
     setBusy(true);
-    // Confirm the current password before allowing the change.
-    const check = await supabase.auth.signInWithPassword({ email: user.email, password: current });
-    if (check.error) {
-      setBusy(false);
-      setError(t.account.wrongCurrentPassword);
-      return;
+    if (hasPassword) {
+      const check = await supabase.auth.signInWithPassword({ email: user.email, password: current });
+      if (check.error) {
+        setBusy(false);
+        setError(t.account.wrongCurrentPassword);
+        return;
+      }
     }
-    const { error: updateError } = await supabase.auth.updateUser({ password: next, current_password: current });
+    const { error: updateError } = await supabase.auth.updateUser(
+      hasPassword ? { password: next, current_password: current } : { password: next },
+    );
     setBusy(false);
     if (updateError) {
       setError(authErrorMessage(updateError, t));
@@ -246,7 +252,9 @@ function PasswordCard() {
     <Card title={t.account.passwordTitle}>
       <form className="space-y-4" onSubmit={onSubmit} noValidate>
         {error && <FormAlert tone="error">{error}</FormAlert>}
-        <FormField id="currentPassword" label={t.account.currentPassword} type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} />
+        {hasPassword && (
+          <FormField id="currentPassword" label={t.account.currentPassword} type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} />
+        )}
         <FormField id="newPassword" label={t.account.newPassword} type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} hint={t.auth.passwordHint} />
         <FormField id="confirmNewPassword" label={t.auth.confirmPassword} type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
         <Button type="submit" variant="outline" disabled={busy}>

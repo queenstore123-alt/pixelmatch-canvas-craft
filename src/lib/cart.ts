@@ -8,8 +8,10 @@ export function cartCount(items: CartItem[]): number {
   return items.reduce((sum, item) => sum + item.quantity, 0);
 }
 
-export function cartLineKey(item: Pick<CartItem, "productId" | "storageGb" | "color">): string {
-  return `${item.productId}::${item.storageGb ?? ""}::${item.color ?? ""}`;
+export function cartLineKey(item: Pick<CartItem, "variantId" | "productId" | "storageGb" | "color">): string {
+  // Variant identity is authoritative: distinct SKUs must never merge
+  // merely because their displayed storage and color happen to match.
+  return `${item.variantId ?? item.productId}::${item.storageGb ?? ""}::${item.color ?? ""}`;
 }
 
 export function clampQuantity(quantity: number, max: number): number {
