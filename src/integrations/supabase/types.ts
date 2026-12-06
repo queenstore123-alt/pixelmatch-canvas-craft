@@ -977,14 +977,6 @@ export type Database = {
         }
         Returns: boolean
       }
-      admin_update_order_status: {
-        Args: { _next_status: Database["public"]["Enums"]["order_status"]; _order_id: string }
-        Returns: Json
-      }
-      admin_adjust_inventory: {
-        Args: { _quantity: number; _reason?: string | null; _variant_id: string }
-        Returns: Json
-      }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_allowed_image: { Args: { _name: string }; Returns: boolean }
       is_published_product_image: { Args: { _path: string }; Returns: boolean }
