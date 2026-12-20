@@ -15,8 +15,7 @@ import { useI18n } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { authErrorMessage, MIN_PASSWORD_LENGTH } from "@/lib/auth-helpers";
 import { pageMeta } from "@/lib/seo";
-import { setFirstPassword } from "@/services/account.functions";
-import { useServerFn } from "@tanstack/react-start";
+import { needsFirstPassword, setOwnFirstPassword } from "@/lib/account-password";
 
 export const Route = createFileRoute("/_authenticated/compte")({
   head: () => ({
@@ -209,16 +208,12 @@ function ProfileCard({
 
 function PasswordCard() {
   const { user } = useAuth();
-  const needsFirst =
-    !!user &&
-    !(user.identities ?? []).some((i) => i.provider === "email") &&
-    user.app_metadata?.["password_set"] !== true;
+  const needsFirst = needsFirstPassword(user);
   return needsFirst ? <FirstPasswordCard /> : <ChangePasswordCard />;
 }
 
 function FirstPasswordCard() {
   const { t } = useI18n();
-  const setFirst = useServerFn(setFirstPassword);
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -231,13 +226,12 @@ function FirstPasswordCard() {
     if (next !== confirm) return setError(t.auth.errors.passwordMismatch);
     setBusy(true);
     try {
-      await setFirst({ data: { password: next } });
-      await supabase.auth.refreshSession();
+      await setOwnFirstPassword(supabase.auth, next);
       setNext("");
       setConfirm("");
       toast.success(t.account.passwordUpdated);
-    } catch {
-      setError(t.auth.errors.generic);
+    } catch (setupError) {
+      setError(authErrorMessage(setupError instanceof Error ? setupError : null, t));
     } finally {
       setBusy(false);
     }
