@@ -208,12 +208,23 @@ function ProfileCard({
 
 function PasswordCard() {
   const { user } = useAuth();
-  const needsFirst = needsFirstPassword(user);
-  return needsFirst ? <FirstPasswordCard /> : <ChangePasswordCard />;
+  const { data: verifiedUser, isPending, isError } = useQuery({
+    queryKey: ["password-account", user?.id],
+    queryFn: async () => {
+      const { data, error } = await supabase.auth.getUser();
+      if (error) throw error;
+      return data.user;
+    },
+  });
+  const { t } = useI18n();
+  if (isPending) return <p>{t.auth.wait}</p>;
+  if (isError) return <FormAlert tone="error">{t.auth.errors.generic}</FormAlert>;
+  return needsFirstPassword(verifiedUser) ? <FirstPasswordCard /> : <ChangePasswordCard />;
 }
 
 function FirstPasswordCard() {
   const { t } = useI18n();
+  const queryClient = useQueryClient();
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -227,6 +238,7 @@ function FirstPasswordCard() {
     setBusy(true);
     try {
       await setOwnFirstPassword(supabase.auth, next);
+      await queryClient.invalidateQueries({ queryKey: ["password-account"] });
       setNext("");
       setConfirm("");
       toast.success(t.account.passwordUpdated);
